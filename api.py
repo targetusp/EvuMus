@@ -123,6 +123,42 @@ async def lifespan(app: FastAPI):
               PRIMARY KEY (playlist_id, track_id)
             );
             ALTER TABLE playlist_tracks ADD COLUMN IF NOT EXISTS preview TEXT;
+
+            CREATE TABLE IF NOT EXISTS community_profiles (
+              user_id BIGINT PRIMARY KEY,
+              xp INTEGER NOT NULL DEFAULT 0,
+              streak INTEGER NOT NULL DEFAULT 0,
+              last_active_on DATE,
+              created_at TIMESTAMPTZ DEFAULT now(),
+              updated_at TIMESTAMPTZ DEFAULT now()
+            );
+
+            CREATE TABLE IF NOT EXISTS community_daily_actions (
+              user_id BIGINT NOT NULL,
+              action_date DATE NOT NULL DEFAULT CURRENT_DATE,
+              action_type TEXT NOT NULL,
+              payload TEXT,
+              created_at TIMESTAMPTZ DEFAULT now(),
+              PRIMARY KEY (user_id, action_date, action_type)
+            );
+
+            CREATE TABLE IF NOT EXISTS community_xp_log (
+              id BIGSERIAL PRIMARY KEY,
+              user_id BIGINT NOT NULL,
+              amount INTEGER NOT NULL,
+              reason TEXT NOT NULL,
+              created_at TIMESTAMPTZ DEFAULT now()
+            );
+
+            CREATE TABLE IF NOT EXISTS community_referrals (
+              referred_user_id BIGINT PRIMARY KEY,
+              referrer_user_id BIGINT NOT NULL,
+              created_at TIMESTAMPTZ DEFAULT now()
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_community_profiles_xp ON community_profiles(xp DESC);
+            CREATE INDEX IF NOT EXISTS idx_community_referrals_referrer ON community_referrals(referrer_user_id);
+            CREATE INDEX IF NOT EXISTS idx_community_xp_log_user ON community_xp_log(user_id, created_at DESC);
         """)
     
     _http = httpx.AsyncClient(
@@ -235,6 +271,204 @@ async def get_user_id(authorization: Optional[str] = Header(None)):
     if not await is_channel_subscribed(user_id):
         raise HTTPException(status_code=403, detail="subscription_required")
     return user_id
+
+# ==========================================
+# EVU CLUB: ПРОГРЕСС, ЕЖЕДНЕВНЫЕ МИССИИ И РЕФЕРАЛЫ
+# ==========================================
+COMMUNITY_MISSIONS = [
+    {"id": "mood", "title": "Настрой на день", "description": "Отметь своё настроение — не всё должно быть про музыку.", "icon": "🌿", "reward": 10},
+    {"id": "discover", "title": "Открой новое", "description": "Найди хотя бы один трек через поиск.", "icon": "🔎", "reward": 10},
+    {"id": "favorite", "title": "Сохрани момент", "description": "Добавь понравившийся трек в любимое.", "icon": "💙", "reward": 15},
+    {"id": "playlist", "title": "Собери коллекцию", "description": "Создай собственный плейлист.", "icon": "🎛️", "reward": 20},
+    {"id": "listen", "title": "Включи свой вайб", "description": "Запусти любой трек в плеере.", "icon": "🎧", "reward": 5},
+]
+COMMUNITY_REWARDS = {item["id"]: item["reward"] for item in COMMUNITY_MISSIONS}
+COMMUNITY_MOODS = {"energized", "calm", "focused", "dreamy"}
+DAILY_PROMPTS = [
+    "Сделай одну маленькую вещь, которую давно откладывал.",
+    "Найди 10 минут только для себя — без спешки и уведомлений.",
+    "Запиши идею, которая сегодня пришла в голову.",
+    "Поблагодари человека, который сделал твой день лучше.",
+    "Попробуй сегодня новый маршрут, занятие или привычку.",
+    "Разгрузи голову: выбери одну задачу и закрой её до конца.",
+    "Устрой себе маленькую перезагрузку — ты её заслужил.",
+]
+
+
+def _level_info(xp: int) -> dict:
+    xp = max(0, int(xp or 0))
+    level = xp // 100 + 1
+    titles = ["Искатель", "Исследователь", "Создатель", "Энтузиаст", "Мастер", "Легенда"]
+    title = titles[min(level - 1, len(titles) - 1)]
+    return {"level": level, "level_title": title, "xp_progress": xp % 100}
+
+
+async def _award_community_xp(conn, user_id: int, amount: int, reason: str):
+    if amount <= 0:
+        return
+    await conn.execute(
+        """INSERT INTO community_profiles (user_id, xp) VALUES ($1,$2)
+           ON CONFLICT (user_id) DO UPDATE SET xp=community_profiles.xp + EXCLUDED.xp,
+             updated_at=now()""",
+        user_id, amount,
+    )
+    await conn.execute(
+        "INSERT INTO community_xp_log (user_id, amount, reason) VALUES ($1,$2,$3)",
+        user_id, amount, reason,
+    )
+
+
+async def _register_referral_reward(conn, user_id: int):
+    """Credit a referral only once, after the invited user reaches the authenticated app."""
+    row = await conn.fetchrow(
+        "SELECT invited_by FROM users WHERE telegram_id=$1", user_id
+    )
+    if not row or not row["invited_by"]:
+        return False
+    referrer_id = int(row["invited_by"])
+    if referrer_id == user_id:
+        return False
+    referrer_exists = await conn.fetchval(
+        "SELECT 1 FROM users WHERE telegram_id=$1", referrer_id
+    )
+    if not referrer_exists:
+        return False
+    inserted = await conn.fetchval(
+        """INSERT INTO community_referrals (referred_user_id, referrer_user_id)
+           VALUES ($1,$2) ON CONFLICT (referred_user_id) DO NOTHING
+           RETURNING referred_user_id""",
+        user_id, referrer_id,
+    )
+    if inserted:
+        await _award_community_xp(conn, referrer_id, 100, "friend_invited")
+        await _award_community_xp(conn, user_id, 25, "welcome_from_friend")
+        return True
+    return False
+
+
+async def _touch_community_day(conn, user_id: int):
+    await conn.execute(
+        "INSERT INTO community_profiles (user_id) VALUES ($1) ON CONFLICT (user_id) DO NOTHING",
+        user_id,
+    )
+    today = await conn.fetchval("SELECT CURRENT_DATE")
+    row = await conn.fetchrow(
+        "SELECT xp, streak, last_active_on FROM community_profiles WHERE user_id=$1 FOR UPDATE",
+        user_id,
+    )
+    if row["last_active_on"] != today:
+        yesterday = await conn.fetchval("SELECT CURRENT_DATE - 1")
+        streak = int(row["streak"] or 0) + 1 if row["last_active_on"] == yesterday else 1
+        await conn.execute(
+            "UPDATE community_profiles SET streak=$2,last_active_on=CURRENT_DATE,updated_at=now() WHERE user_id=$1",
+            user_id, streak,
+        )
+        visit = await conn.fetchval(
+            """INSERT INTO community_daily_actions (user_id, action_date, action_type)
+               VALUES ($1,CURRENT_DATE,'visit') ON CONFLICT DO NOTHING
+               RETURNING action_type""",
+            user_id,
+        )
+        if visit:
+            await _award_community_xp(conn, user_id, 5, "daily_visit")
+            if streak > 1 and streak % 7 == 0:
+                await _award_community_xp(conn, user_id, 25, "weekly_streak")
+    await _register_referral_reward(conn, user_id)
+
+
+async def _community_dashboard(conn, user_id: int):
+    profile = await conn.fetchrow(
+        "SELECT xp, streak FROM community_profiles WHERE user_id=$1", user_id
+    )
+    xp = int(profile["xp"] or 0) if profile else 0
+    streak = int(profile["streak"] or 0) if profile else 0
+    actions = await conn.fetch(
+        "SELECT action_type,payload FROM community_daily_actions WHERE user_id=$1 AND action_date=CURRENT_DATE",
+        user_id,
+    )
+    completed = {row["action_type"] for row in actions}
+    payloads = {row["action_type"]: row["payload"] for row in actions}
+    missions = []
+    for item in COMMUNITY_MISSIONS:
+        missions.append({**item, "done": item["id"] in completed})
+    invited_count = await conn.fetchval(
+        "SELECT count(*) FROM community_referrals WHERE referrer_user_id=$1", user_id
+    )
+    today_xp = await conn.fetchval(
+        "SELECT COALESCE(sum(amount),0) FROM community_xp_log WHERE user_id=$1 AND created_at::date=CURRENT_DATE",
+        user_id,
+    )
+    mood = payloads.get("mood")
+    today = await conn.fetchval("SELECT CURRENT_DATE")
+    prompt_index = today.toordinal() % len(DAILY_PROMPTS)
+    leaderboard_rows = await conn.fetch(
+        """SELECT p.user_id,p.xp,
+                  COALESCE(NULLIF(trim(u.first_name),''),NULLIF(u.username,''),'Участник') AS name
+           FROM community_profiles p
+           LEFT JOIN users u ON u.telegram_id=p.user_id
+           ORDER BY p.xp DESC,p.updated_at ASC LIMIT 5"""
+    )
+    leaderboard = []
+    for index, person in enumerate(leaderboard_rows, 1):
+        person_xp = int(person["xp"] or 0)
+        info = _level_info(person_xp)
+        leaderboard.append({
+            "rank": index, "name": person["name"], "xp": person_xp,
+            "level": info["level"], "is_me": int(person["user_id"]) == user_id,
+        })
+    info = _level_info(xp)
+    badges = [
+        {"icon": "🌱", "title": "Первый шаг", "description": "Открыл Evu Club", "unlocked": streak > 0},
+        {"icon": "🔥", "title": "Серия 3", "description": "Три дня подряд", "unlocked": streak >= 3},
+        {"icon": "🧭", "title": "Исследователь", "description": "Открой новое", "unlocked": "discover" in completed},
+        {"icon": "🤝", "title": "Амбассадор", "description": "Пригласи 3 друзей", "unlocked": int(invited_count or 0) >= 3},
+    ]
+    return {
+        "xp": xp, "streak": streak, "today_xp": today_xp,
+        "level": info["level"], "level_title": info["level_title"],
+        "xp_progress": info["xp_progress"],
+        "missions": missions, "mood_completed": "mood" in completed,
+        "today_mood": mood, "daily_prompt": DAILY_PROMPTS[prompt_index],
+        "invited_count": int(invited_count or 0),
+        "invite_link": f"https://t.me/EvuMusicBot?start=ref_{user_id}",
+        "leaderboard": leaderboard, "badges": badges,
+    }
+
+
+@app.get("/api/community")
+async def get_community_dashboard(user_id: int = Depends(get_user_id)):
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await _touch_community_day(conn, user_id)
+            return await _community_dashboard(conn, user_id)
+
+
+class CommunityAction(BaseModel):
+    action: str
+    mood: Optional[str] = None
+
+
+@app.post("/api/community/action")
+async def community_action(data: CommunityAction, user_id: int = Depends(get_user_id)):
+    action = (data.action or "").strip().lower()
+    if action not in COMMUNITY_REWARDS:
+        raise HTTPException(status_code=400, detail="unknown_community_action")
+    if action == "mood" and data.mood not in COMMUNITY_MOODS:
+        raise HTTPException(status_code=400, detail="invalid_mood")
+    payload = data.mood if action == "mood" else None
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await _touch_community_day(conn, user_id)
+            inserted = await conn.fetchval(
+                """INSERT INTO community_daily_actions (user_id, action_date, action_type, payload)
+                   VALUES ($1,CURRENT_DATE,$2,$3) ON CONFLICT DO NOTHING
+                   RETURNING action_type""",
+                user_id, action, payload,
+            )
+            if inserted:
+                await _award_community_xp(conn, user_id, COMMUNITY_REWARDS[action], f"daily_{action}")
+            return await _community_dashboard(conn, user_id)
+
 
 # ==========================================
 # БАЗА ДАННЫХ

@@ -20,7 +20,7 @@
   var ALBUM_KEY = 'evu_albums_v1';
   var LANG_KEY = 'evu_language';
 
-  var THEME_NAMES = { blue: 'Синяя', white: 'Белая', black: 'Чёрная' };
+  var THEME_NAMES = { blue: 'Midnight Blue', white: 'Snow White', black: 'AMOLED', purple: 'Purple Neon', emerald: 'Emerald', sunset: 'Sunset' };
   
   var library = [];
   var favs = [];
@@ -37,7 +37,134 @@
   }
   function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
+
+  // ===== EVU CLUB: daily progress, rewards and referral growth =====
+  var communityState = null;
+  var communityBusy = false;
+
+  function communityRequest(path, options) {
+    options = options || {};
+    options.headers = Object.assign({}, options.headers || {}, getAuthHeader());
+    return fetch(API_URL + path, options);
+  }
+
+  async function loadCommunity() {
+    if (!TG || !TG.initData || communityBusy) return;
+    communityBusy = true;
+    var loading = $('#clubLoading');
+    if (loading && !communityState) loading.hidden = false;
+    try {
+      var response = await communityRequest('/api/community');
+      if (!response.ok) throw new Error('community unavailable');
+      communityState = await response.json();
+      renderCommunity(communityState);
+    } catch (error) {
+      console.warn('[EvuMusic] community load failed:', error);
+      if (loading) loading.textContent = 'Не удалось загрузить клуб. Попробуй открыть раздел ещё раз.';
+    } finally {
+      communityBusy = false;
+    }
+  }
+
+  async function recordCommunityAction(action, extra) {
+    if (!TG || !TG.initData) return;
+    var payload = Object.assign({ action: action }, extra || {});
+    try {
+      var response = await communityRequest('/api/community/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) return;
+      if ($('#page-club') && $('#page-club').classList.contains('active')) {
+        communityState = await response.json();
+        renderCommunity(communityState);
+      }
+    } catch (error) {
+      console.warn('[EvuMusic] community action failed:', error);
+    }
+  }
+
+  function renderCommunity(data) {
+    if (!data) return;
+    var loading = $('#clubLoading'); if (loading) loading.hidden = true;
+    var content = $('#clubContent'); if (content) content.hidden = false;
+    var level = Number(data.level || 1);
+    var xp = Number(data.xp || 0);
+    var progress = Math.max(0, Math.min(100, Number(data.xp_progress || 0)));
+    var setText = function (selector, value) { var el = $(selector); if (el) el.textContent = value; };
+    setText('#clubLevelName', (data.level_title || 'Искатель') + ' · уровень ' + level);
+    setText('#clubLevelNumber', String(level).padStart(2, '0'));
+    setText('#clubXpText', progress + ' / 100 XP до следующего уровня');
+    setText('#clubTotalXp', xp.toLocaleString('ru-RU') + ' XP накоплено');
+    var progressEl = $('#clubXpProgress'); if (progressEl) progressEl.style.width = progress + '%';
+    setText('#clubStreak', Number(data.streak || 0));
+    setText('#clubTodayXp', '+' + Number(data.today_xp || 0));
+    setText('#clubInviteCount', Number(data.invited_count || 0));
+    setText('#clubDailyPrompt', data.daily_prompt || 'Выбери свой настрой и задай тон этому дню.');
+    setText('#clubInviteLink', data.invite_link || 'Ссылка недоступна');
+
+    var moods = $$('#clubMoods [data-mood]');
+    moods.forEach(function (button) {
+      var selected = button.getAttribute('data-mood') === data.today_mood;
+      button.classList.toggle('selected', selected);
+      button.disabled = !!data.mood_completed;
+    });
+    setText('#clubMoodStatus', data.mood_completed ? 'Настрой дня сохранён. Увидимся завтра ✨' : 'Один тап — и ежедневный импульс твой.');
+
+    var missions = $('#clubMissions');
+    var missionCount = 0;
+    if (missions) {
+      var list = data.missions || [];
+      missionCount = list.filter(function (mission) { return mission.done; }).length;
+      missions.innerHTML = list.map(function (mission) {
+        return '<article class="club-mission ' + (mission.done ? 'is-done' : '') + '">' +
+          '<span class="club-mission__icon">' + esc(mission.icon || '✦') + '</span>' +
+          '<div class="club-mission__body"><div class="club-mission__title">' + esc(mission.title) + '</div>' +
+          '<div class="club-mission__desc">' + esc(mission.description) + '</div>' +
+          '<div class="club-mission__foot"><span>' + (mission.done ? 'Выполнено ✓' : 'Ждёт тебя') + '</span><span class="club-mission__reward">+' + Number(mission.reward || 0) + ' XP</span></div></div></article>';
+      }).join('');
+    }
+    setText('#clubMissionCount', missionCount + ' / ' + ((data.missions || []).length || 0));
+
+    var badges = $('#clubBadges');
+    if (badges) {
+      badges.innerHTML = (data.badges || []).map(function (badge) {
+        return '<div class="club-badge ' + (badge.unlocked ? 'unlocked' : '') + '"><span class="club-badge__icon">' + esc(badge.icon) + '</span><b>' + esc(badge.title) + '</b><span>' + esc(badge.description) + '</span></div>';
+      }).join('');
+    }
+
+    var leaderboard = $('#clubLeaderboard');
+    if (leaderboard) {
+      var rows = data.leaderboard || [];
+      leaderboard.innerHTML = rows.length ? rows.map(function (person) {
+        return '<div class="club-leader ' + (person.is_me ? 'is-me' : '') + '"><span class="club-leader__rank">' + Number(person.rank || 0) + '</span><span class="club-leader__name">' + esc(person.name || 'Участник') + (person.is_me ? ' · ты' : '') + '</span><span class="club-leader__level">ур. ' + Number(person.level || 1) + '</span><span class="club-leader__xp">' + Number(person.xp || 0) + ' XP</span></div>';
+      }).join('') : '<div class="club-loading">Пока нет рейтинга. Будь первым!</div>';
+    }
+  }
+
+  async function copyCommunityInvite() {
+    var link = communityState && communityState.invite_link;
+    if (!link) { toast('Ссылка пока не готова'); return; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(link);
+      else {
+        var field = document.createElement('textarea'); field.value = link; field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field); field.select(); document.execCommand('copy'); field.remove();
+      }
+      toast('Ссылка скопирована');
+    } catch (error) { toast('Не удалось скопировать ссылку'); }
+  }
+
+  function shareCommunityInvite() {
+    var link = communityState && communityState.invite_link;
+    if (!link) { toast('Ссылка пока не готова'); return; }
+    var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Залетай в EvuMusic — там музыка, ежедневные миссии и свой клуб ✨');
+    if (TG && typeof TG.openTelegramLink === 'function') TG.openTelegramLink(shareUrl);
+    else window.open(shareUrl, '_blank', 'noopener');
+  }
+
   var theme = load(THEME_KEY, 'blue');
+  if (!THEME_NAMES[theme]) theme = 'blue';
   if (!Array.isArray(albums)) albums = [];
 
   var mymusicTab = 'fav';
@@ -136,7 +263,7 @@
       var data = await res.json();
       var isAdded = data.status === 'added';
 
-      if (isAdded) { favs.push(tr); toast('Добавлено в любимое'); } 
+      if (isAdded) { favs.push(tr); toast('Добавлено в любимое'); recordCommunityAction('favorite'); }
       else { favs = favs.filter(function(f) { return String(f.id) !== String(tr.id); }); toast('Убрано из любимого'); }
 
       if (btn) {
@@ -196,7 +323,7 @@
   // ===== Тема =====
   function applyTheme(name) {
     theme = name; document.documentElement.setAttribute('data-theme', name);
-    var meta = document.querySelector('meta[name=theme-color]'); if(meta) meta.setAttribute('content', name === 'white' ? '#ffffff' : name === 'black' ? '#000000' : '#0b1622');
+    var meta = document.querySelector('meta[name=theme-color]'); var themeColors = { blue:'#0b1622', white:'#ffffff', black:'#000000', purple:'#100d1d', emerald:'#071a18', sunset:'#1d1117' }; if(meta) meta.setAttribute('content', themeColors[name] || themeColors.blue);
     var tv = $('#themeValue'); if (tv) tv.textContent = THEME_NAMES[name] || name;
     $$('.theme-option').forEach(function (b) { b.classList.toggle('selected', b.getAttribute('data-theme-pick') === name); });
     save(THEME_KEY, name);
@@ -219,6 +346,7 @@
     if (name === 'mymusic') {
       restoreMissingPreviews();
     }
+    if (name === 'club') loadCommunity();
   }
   $$('.nav__item[data-page]').forEach(function (btn) { btn.addEventListener('click', function () { goPage(btn.getAttribute('data-page')); }); });
   $$('[data-goto]').forEach(function (btn) { btn.addEventListener('click', function () { goPage(btn.getAttribute('data-goto')); }); });
@@ -248,14 +376,14 @@
   }
 
   function fetchTracks(query, signal) {
-    if (searchCache[query] && searchCache[query].length) return Promise.resolve(searchCache[query]);
+    if (searchCache[query] && searchCache[query].length) { recordCommunityAction('discover'); return Promise.resolve(searchCache[query]); }
     var url = API_URL + '/api/search?q=' + encodeURIComponent(query);
     return fetch(url, { signal: signal }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (d) {
       var tracks = mapTracks(d);
-      if (tracks.length) searchCache[query] = tracks;
+      if (tracks.length) { searchCache[query] = tracks; recordCommunityAction('discover'); }
       return tracks;
     });
   }
@@ -766,7 +894,7 @@
   var savePl = $('#savePlaylist'); if (savePl) savePl.addEventListener('click', async function () {
     var inp = $('#playlistNameInput'); if (!inp) return; var name = (inp.value || '').trim(); if (!name) { toast('Введи название'); return; }
     savePl.disabled = true; var newPl = await apiCreatePlaylist(name); savePl.disabled = false;
-    if (newPl) { playlists.push(newPl); closePlaylistModal(); renderPlaylists(); toast('Создан'); }
+    if (newPl) { playlists.push(newPl); closePlaylistModal(); renderPlaylists(); toast('Создан'); recordCommunityAction('playlist'); }
   });
 
   // ===== Альбомы =====
@@ -812,6 +940,16 @@
   var closeT = $('#closeThemeModal'); if (closeT) closeT.addEventListener('click', function () { var m = $('#themeModal'); if(m) m.hidden = true; });
   var tMod = $('#themeModal'); if (tMod) tMod.addEventListener('click', function (e) { if (e.target === tMod) tMod.hidden = true; });
   $$('.theme-option').forEach(function (b) { b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme-pick')); toast('Тема: ' + THEME_NAMES[b.getAttribute('data-theme-pick')]); }); });
+
+  var moodWrap = $('#clubMoods');
+  if (moodWrap) moodWrap.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-mood]');
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    recordCommunityAction('mood', { mood: button.getAttribute('data-mood') }).then(function () { loadCommunity(); });
+  });
+  var copyInviteButton = $('#clubCopyInvite'); if (copyInviteButton) copyInviteButton.addEventListener('click', copyCommunityInvite);
+  var shareInviteButton = $('#clubShareInvite'); if (shareInviteButton) shareInviteButton.addEventListener('click', shareCommunityInvite);
   var btnFeed = $('#btnFeedback'); if (btnFeed) btnFeed.addEventListener('click', function () { window.open('https://t.me/EvuMusic', '_blank'); });
   
   var btnDel = $('#btnDelete'); if (btnDel) btnDel.addEventListener('click', function () { 
@@ -1224,6 +1362,7 @@
       }
       return;
     }
+    recordCommunityAction('listen');
     var key = ((t.title || '') + '|' + (t.artist || '')).toLowerCase();
     if (trackCoverCache[key]) t.cover = trackCoverCache[key];
     if (t.source === 'soundcloud') {
@@ -1390,6 +1529,7 @@
           renderPlaylists();
           renderAlbums();
           loadUserData();
+          loadCommunity();
         }
         return true;
       }

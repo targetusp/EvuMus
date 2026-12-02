@@ -90,6 +90,10 @@
           <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><path d="M4 7h12M4 12h12M4 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 13.5V9l3 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="16" r="2" stroke="currentColor" stroke-width="2"/></svg>
           <span>Плейлисты</span>
         </button>
+        <button class="nav__item" data-page="club">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.5 5.1 5.6.8-4.1 4 .97 5.6L12 15.9l-4.97 2.6.95-5.6-4.08-4 5.64-.8L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m19.2 3 .5 1.3L21 5l-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.7.5-1.3Z" fill="currentColor"/></svg>
+          <span>Клуб</span>
+        </button>
         <button class="nav__item hide-mobile" data-page="albums">
           <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4" stroke="currentColor" stroke-width="1.5"/></svg>
           <span>Альбомы</span>
@@ -134,6 +138,86 @@
           <button class="btn-primary" data-goto="search">Перейти к поиску</button>
         </div>
         <div class="track-list" id="myList"></div>
+      </section>
+
+
+      <!-- EVU CLUB: ЕЖЕДНЕВНЫЙ ПРОГРЕСС, МИССИИ И ПРИГЛАШЕНИЯ -->
+      <section class="page" id="page-club">
+        <div class="club-heading">
+          <div>
+            <span class="club-eyebrow">EVU COMMUNITY</span>
+            <h1 class="page-title">Твой клуб</h1>
+            <p class="section-sub">Маленькие действия — большой прогресс.</p>
+          </div>
+          <div class="club-heading-mark" aria-hidden="true">✦</div>
+        </div>
+
+        <div class="club-loading" id="clubLoading">Собираем твой прогресс…</div>
+        <div id="clubContent" hidden>
+          <section class="club-level-card">
+            <div class="club-level-top">
+              <div class="club-level-icon" id="clubLevelIcon">✦</div>
+              <div class="club-level-meta">
+                <span class="club-kicker">ТВОЙ УРОВЕНЬ</span>
+                <strong id="clubLevelName">Искатель · уровень 1</strong>
+                <span id="clubXpText">0 / 100 XP до следующего уровня</span>
+              </div>
+              <div class="club-level-number" id="clubLevelNumber">01</div>
+            </div>
+            <div class="club-progress"><span id="clubXpProgress" style="width:0%"></span></div>
+            <div class="club-level-foot"><span id="clubTotalXp">0 XP накоплено</span><span>Следующая ступень уже близко</span></div>
+          </section>
+
+          <div class="club-stats-grid">
+            <article class="club-stat-card club-stat-card--streak"><span class="club-stat-icon">🔥</span><strong id="clubStreak">0</strong><span>дней подряд</span></article>
+            <article class="club-stat-card"><span class="club-stat-icon">⚡</span><strong id="clubTodayXp">+0</strong><span>XP сегодня</span></article>
+            <article class="club-stat-card"><span class="club-stat-icon">🤝</span><strong id="clubInviteCount">0</strong><span>друзей пришло</span></article>
+          </div>
+
+          <section class="club-section club-daily-card">
+            <div class="club-section-head">
+              <div><span class="club-kicker">ЕЖЕДНЕВНЫЙ ИМПУЛЬС</span><h2>Настрой на сегодня</h2></div>
+              <span class="club-reward-chip">+10 XP</span>
+            </div>
+            <p class="club-prompt" id="clubDailyPrompt">Выбери свой настрой и задай тон этому дню.</p>
+            <div class="club-moods" id="clubMoods">
+              <button class="club-mood" data-mood="energized"><span>⚡</span><b>На энергии</b></button>
+              <button class="club-mood" data-mood="calm"><span>🌿</span><b>Спокойно</b></button>
+              <button class="club-mood" data-mood="focused"><span>🎯</span><b>В фокусе</b></button>
+              <button class="club-mood" data-mood="dreamy"><span>🌙</span><b>В мечтах</b></button>
+            </div>
+            <p class="club-inline-status" id="clubMoodStatus" aria-live="polite">Один тап — и ежедневный импульс твой.</p>
+          </section>
+
+          <section class="club-section">
+            <div class="club-section-head">
+              <div><span class="club-kicker">НЕБОЛЬШИЕ ШАГИ</span><h2>Миссии дня</h2></div>
+              <span class="club-section-note" id="clubMissionCount">0 / 5</span>
+            </div>
+            <div class="club-missions" id="clubMissions"></div>
+          </section>
+
+          <section class="club-section">
+            <div class="club-section-head"><div><span class="club-kicker">ТВОЯ КОЛЛЕКЦИЯ</span><h2>Значки</h2></div></div>
+            <div class="club-badges" id="clubBadges"></div>
+          </section>
+
+          <section class="club-invite-card">
+            <div class="club-invite-orbit" aria-hidden="true">✦</div>
+            <span class="club-kicker">РАСТИМ КОМЬЮНИТИ</span>
+            <h2>Позови своих людей</h2>
+            <p>Друг откроет EvuMusic по твоей ссылке — ты получишь <b>+100 XP</b>, а он начнёт с бонусом <b>+25 XP</b>. Награда начисляется один раз за нового участника.</p>
+            <div class="club-ref-link"><span id="clubInviteLink">Ссылка появится после загрузки</span><button id="clubCopyInvite" type="button" aria-label="Скопировать ссылку">Копировать</button></div>
+            <button class="club-share-btn" id="clubShareInvite" type="button">Пригласить друга <span>↗</span></button>
+            <p class="club-inline-status" id="clubInviteStatus" aria-live="polite">Приглашения засчитываются после первого входа друга в приложение.</p>
+          </section>
+
+          <section class="club-section club-leaderboard-section">
+            <div class="club-section-head"><div><span class="club-kicker">ДОБРАЯ КОНКУРЕНЦИЯ</span><h2>Топ участников</h2></div><span class="club-section-note">по XP</span></div>
+            <div class="club-leaderboard" id="clubLeaderboard"></div>
+            <p class="club-inline-status">Рейтинг общий. Здесь отображаются только имя и уровень участника.</p>
+          </section>
+        </div>
       </section>
 
       <!-- ПОИСК -->
@@ -315,25 +399,28 @@
       <h3 class="modal__title">Оформление</h3>
       <div class="theme-options">
         <button class="theme-option" data-theme-pick="blue">
-          <span class="theme-option__preview theme-option__preview--blue">
-            <span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span>
-          </span>
-          <span class="theme-option__name">Синяя</span>
-          <span class="theme-option__desc">Стандартная</span>
+          <span class="theme-option__preview theme-option__preview--blue"><span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span></span>
+          <span class="theme-option__name">Midnight Blue</span><span class="theme-option__desc">Классическая</span>
         </button>
         <button class="theme-option" data-theme-pick="white">
-          <span class="theme-option__preview theme-option__preview--white">
-            <span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span>
-          </span>
-          <span class="theme-option__name">Белая</span>
-          <span class="theme-option__desc">Светлая</span>
+          <span class="theme-option__preview theme-option__preview--white"><span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span></span>
+          <span class="theme-option__name">Snow White</span><span class="theme-option__desc">Светлая</span>
         </button>
         <button class="theme-option" data-theme-pick="black">
-          <span class="theme-option__preview theme-option__preview--black">
-            <span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span>
-          </span>
-          <span class="theme-option__name">Чёрная</span>
-          <span class="theme-option__desc">Тёмная</span>
+          <span class="theme-option__preview theme-option__preview--black"><span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span></span>
+          <span class="theme-option__name">AMOLED</span><span class="theme-option__desc">Глубокий чёрный</span>
+        </button>
+        <button class="theme-option" data-theme-pick="purple">
+          <span class="theme-option__preview theme-option__preview--purple"><span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span></span>
+          <span class="theme-option__name">Purple Neon</span><span class="theme-option__desc">Фиолетовая</span>
+        </button>
+        <button class="theme-option" data-theme-pick="emerald">
+          <span class="theme-option__preview theme-option__preview--emerald"><span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span></span>
+          <span class="theme-option__name">Emerald</span><span class="theme-option__desc">Изумрудная</span>
+        </button>
+        <button class="theme-option" data-theme-pick="sunset">
+          <span class="theme-option__preview theme-option__preview--sunset"><span class="tp-top"></span><span class="tp-body"></span><span class="tp-pill"></span></span>
+          <span class="theme-option__name">Sunset</span><span class="theme-option__desc">Тёплая</span>
         </button>
       </div>
       <button class="btn-primary modal__close" id="closeThemeModal">Готово</button>

@@ -1,0 +1,22 @@
+EVUMUSIC UPDATE — EVU CLUB + THEMES
+
+This is a patch archive. Extract it into the root folder of your existing EvuMus project and allow the listed files to be overwritten.
+
+Files included:
+- index.html
+- style.css
+- app.js
+- api.py
+- server/index.js
+- server/db-init.js
+- README.md
+
+After replacing files:
+1. Open a terminal in the server folder.
+2. Run: npm run db:init
+3. Restart/redeploy the EvuMusic server and its FastAPI process.
+4. Redeploy the static frontend files if frontend and backend are hosted separately.
+
+The new Evu Club tables are created automatically by api.py when FastAPI starts. No new Python or Node dependencies are required.
+
+The archive contains no .env files, tokens, passwords, API keys, node_modules, virtual environments or Git history.

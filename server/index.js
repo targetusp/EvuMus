@@ -175,9 +175,9 @@ async function useInviteCode(code, telegramId) {
     const { rows } = await client.query(
       `SELECT created_by
        FROM invite_codes
-       WHERE code=$1 AND used_by IS NULL
+       WHERE code=$1 AND used_by IS NULL AND created_by <> $2
        FOR UPDATE`,
-      [code]
+      [code, telegramId]
     );
 
     if (!rows.length) {
@@ -250,8 +250,12 @@ bot.command('start', async ctx => {
   if (payload.startsWith('ref_')) {
     const id = Number(payload.slice(4));
 
-    if (Number.isFinite(id)) {
-      invitedBy = id;
+    if (Number.isSafeInteger(id) && id > 0 && id !== Number(ctx.from.id)) {
+      const inviter = await pool.query(
+        'SELECT telegram_id FROM users WHERE telegram_id=$1',
+        [id]
+      );
+      if (inviter.rows.length) invitedBy = id;
     }
   }
 

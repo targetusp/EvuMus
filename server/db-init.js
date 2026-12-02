@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import pg from 'pg';
+const { Pool } = pg;
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -21,6 +22,10 @@ CREATE TABLE IF NOT EXISTS users (
   created_at    TIMESTAMPTZ DEFAULT now(),
   last_seen_at  TIMESTAMPTZ DEFAULT now()
 );
+
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_theme_check;
+ALTER TABLE users ADD CONSTRAINT users_theme_check
+  CHECK (theme IN ('blue','white','black','purple','emerald','sunset'));
 
 CREATE TABLE IF NOT EXISTS invite_codes (
   code        TEXT PRIMARY KEY,

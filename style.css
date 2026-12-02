@@ -2,6 +2,9 @@
 :root,html[data-theme="blue"]{--bg:#0b1622;--sidebar-bg:#0d1a28;--card:#132032;--card-2:#182a40;--text:#ffffff;--text-2:#8fa3b8;--accent:#4dabf7;--nav-active-bg:#4dabf7;--nav-active-fg:#ffffff;--pill-bg:#ffffff;--pill-text:#0b1622;--tab-bg:#1b2c42;--tab-text:#c5d4e2;--footer-bg:#15202e;--footer-text:#6b8199;--btn-bg:#ffffff;--btn-text:#0b1622;--sep:rgba(255,255,255,.06);--hover:rgba(255,255,255,.05);--header-bg:#0e1a27;--danger:#e05252;--danger-bg:rgba(224,82,82,.12);--banner-bg:linear-gradient(120deg,#14253a,#1a2f4a 45%,#2a3050);--shadow:0 8px 32px rgba(0,0,0,.35);--modal-bg:#132032;--input-bg:#0d1a28;--toast-bg:#fff;--toast-text:#0b1622;--player-bg:rgba(19, 32, 50, 0.95);--badge-bg:rgba(91,159,212,.18);--badge-text:#7db7e0}
 html[data-theme="white"]{--bg:#f4f6f8;--sidebar-bg:#fff;--card:#fff;--card-2:#eef1f5;--text:#111418;--text-2:#6b7684;--accent:#4dabf7;--nav-active-bg:#111418;--nav-active-fg:#ffffff;--pill-bg:#111418;--pill-text:#fff;--tab-bg:#e4e9ef;--tab-text:#3d4652;--footer-bg:#e8edf3;--footer-text:#6b7684;--btn-bg:#111418;--btn-text:#fff;--sep:rgba(0,0,0,.07);--hover:rgba(0,0,0,.04);--header-bg:#fff;--danger:#d64545;--danger-bg:rgba(214,69,69,.1);--banner-bg:linear-gradient(120deg,#dfe9f5,#e8eef8 45%,#f5e0ec);--shadow:0 8px 32px rgba(20,40,70,.12);--modal-bg:#fff;--input-bg:#eef1f5;--toast-bg:#111418;--toast-text:#fff;--player-bg:rgba(255, 255, 255, 0.95);--badge-bg:rgba(61,143,209,.14);--badge-text:#3d8fd1}
 html[data-theme="black"]{--bg:#000;--sidebar-bg:#0a0a0a;--card:#141414;--card-2:#1c1c1c;--text:#fff;--text-2:#8a8a8a;--accent:#4dabf7;--nav-active-bg:#ffffff;--nav-active-fg:#000000;--pill-bg:#fff;--pill-text:#000;--tab-bg:#222;--tab-text:#c8c8c8;--footer-bg:#161c22;--footer-text:#6a737c;--btn-bg:#fff;--btn-text:#000;--sep:rgba(255,255,255,.07);--hover:rgba(255,255,255,.05);--header-bg:#0a0a0a;--danger:#e05252;--danger-bg:rgba(224,82,82,.12);--banner-bg:linear-gradient(120deg,#1a1a1a,#222024 45%,#2a2028);--shadow:0 8px 32px rgba(0,0,0,.5);--modal-bg:#141414;--input-bg:#1c1c1c;--toast-bg:#fff;--toast-text:#000;--player-bg:rgba(20, 20, 20, 0.95);--badge-bg:rgba(255,255,255,.1);--badge-text:#d0d0d0}
+html[data-theme="purple"]{--bg:#100d1d;--sidebar-bg:#171128;--card:#211936;--card-2:#2b2142;--text:#fbf8ff;--text-2:#b1a4ca;--accent:#b58aff;--nav-active-bg:#8c5de8;--nav-active-fg:#fff;--pill-bg:#eee5ff;--pill-text:#291443;--tab-bg:#2c2341;--tab-text:#d8c9ef;--footer-bg:#1a1429;--footer-text:#9c8ab8;--btn-bg:#eee5ff;--btn-text:#291443;--sep:rgba(224,207,255,.09);--hover:rgba(224,207,255,.07);--header-bg:#171128;--danger:#ed7186;--danger-bg:rgba(237,113,134,.13);--banner-bg:linear-gradient(120deg,#21183b,#39245d 48%,#642f86);--shadow:0 12px 36px rgba(0,0,0,.4);--modal-bg:#211936;--input-bg:#171128;--toast-bg:#eee5ff;--toast-text:#291443;--player-bg:rgba(33,25,54,.96);--badge-bg:rgba(181,138,255,.18);--badge-text:#d2baff}
+html[data-theme="emerald"]{--bg:#071a18;--sidebar-bg:#0b211e;--card:#102b27;--card-2:#173932;--text:#f2fff9;--text-2:#91b6aa;--accent:#49d6a0;--nav-active-bg:#20a879;--nav-active-fg:#06251b;--pill-bg:#d9fff0;--pill-text:#073427;--tab-bg:#173932;--tab-text:#c4eadc;--footer-bg:#102722;--footer-text:#7da89a;--btn-bg:#d9fff0;--btn-text:#073427;--sep:rgba(185,255,224,.09);--hover:rgba(185,255,224,.06);--header-bg:#0b211e;--danger:#ef7b76;--danger-bg:rgba(239,123,118,.13);--banner-bg:linear-gradient(120deg,#10352e,#155b48 48%,#1d765b);--shadow:0 12px 36px rgba(0,0,0,.38);--modal-bg:#102b27;--input-bg:#0b211e;--toast-bg:#d9fff0;--toast-text:#073427;--player-bg:rgba(16,43,39,.96);--badge-bg:rgba(73,214,160,.16);--badge-text:#83edc1}
+html[data-theme="sunset"]{--bg:#1d1117;--sidebar-bg:#281820;--card:#38212b;--card-2:#482a35;--text:#fff7f4;--text-2:#d0aeb1;--accent:#ff9a78;--nav-active-bg:#f07862;--nav-active-fg:#2c1118;--pill-bg:#fff0e8;--pill-text:#3b1d20;--tab-bg:#482a35;--tab-text:#f2d4d0;--footer-bg:#2d1d25;--footer-text:#bc9498;--btn-bg:#fff0e8;--btn-text:#3b1d20;--sep:rgba(255,225,218,.1);--hover:rgba(255,225,218,.07);--header-bg:#281820;--danger:#ff6d70;--danger-bg:rgba(255,109,112,.14);--banner-bg:linear-gradient(120deg,#43212b,#803b45 48%,#b95b50);--shadow:0 12px 36px rgba(0,0,0,.4);--modal-bg:#38212b;--input-bg:#281820;--toast-bg:#fff0e8;--toast-text:#3b1d20;--player-bg:rgba(56,33,43,.96);--badge-bg:rgba(255,154,120,.18);--badge-text:#ffc1a9}
 html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;transition:background .25s,color .25s}
 button,input{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
@@ -24,6 +27,10 @@ html[data-theme="black"] .logo__evu{color:#000;background:#fff;border-radius:6px
 html[data-theme="black"] .logo__music{color:#fff}
 html[data-theme="white"] .logo__evu{color:#fff;background:#111418;border-radius:6px;padding:2px 7px;margin-right:1px}
 html[data-theme="white"] .logo__music{color:#111418}
+html[data-theme="purple"] .logo__evu{color:#b58aff}
+html[data-theme="emerald"] .logo__evu{color:#49d6a0}
+html[data-theme="sunset"] .logo__evu{color:#ff9a78}
+html[data-theme="purple"] .logo__music,html[data-theme="emerald"] .logo__music,html[data-theme="sunset"] .logo__music{color:var(--text)}
 .nav{display:flex;flex-direction:column;gap:6px}
 .nav__item{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:24px;font-size:15px;font-weight:500;color:var(--text);text-align:left;transition:background .18s,color .18s;line-height:1.25}
 .nav__item:hover{background:var(--hover)}
@@ -185,8 +192,8 @@ html[data-theme="white"] .logo__music{color:#111418}
 .modal__input:focus{border-color:var(--accent)}
 .modal__actions{display:flex;gap:12px;margin-top:18px}
 .modal__actions>*{flex:1}
-.theme-options{display:flex;gap:12px}
-.theme-option{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:18px;border:2px solid transparent;transition:border-color .15s,background .15s}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:min(58vh,520px);overflow-y:auto;padding:2px 2px 8px}
+.theme-option{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 7px;border-radius:16px;border:2px solid transparent;transition:border-color .15s,background .15s}
 .theme-option:hover{background:var(--hover)}
 .theme-option.selected{border-color:var(--accent);background:var(--hover)}
 .theme-option__preview{width:100%;aspect-ratio:3/4;border-radius:14px;position:relative;overflow:hidden;display:block}
@@ -202,6 +209,9 @@ html[data-theme="white"] .logo__music{color:#111418}
 .theme-option__preview--black .tp-top{background:#0a0a0a}
 .theme-option__preview--black .tp-body{background:#141414}
 .theme-option__preview--black .tp-pill{background:#fff}
+.theme-option__preview--purple{background:#100d1d}.theme-option__preview--purple .tp-top{background:#211936}.theme-option__preview--purple .tp-body{background:#2b2142}.theme-option__preview--purple .tp-pill{background:#b58aff}
+.theme-option__preview--emerald{background:#071a18}.theme-option__preview--emerald .tp-top{background:#0b211e}.theme-option__preview--emerald .tp-body{background:#173932}.theme-option__preview--emerald .tp-pill{background:#49d6a0}
+.theme-option__preview--sunset{background:#1d1117}.theme-option__preview--sunset .tp-top{background:#281820}.theme-option__preview--sunset .tp-body{background:#482a35}.theme-option__preview--sunset .tp-pill{background:#ff9a78}
 .tp-top{position:absolute;top:0;left:0;right:0;height:18%}
 .tp-body{position:absolute;top:18%;left:0;right:0;bottom:0}
 .tp-pill{position:absolute;top:28%;left:8%;width:50%;height:10%;border-radius:20px}
@@ -213,6 +223,73 @@ html[data-theme="white"] .logo__music{color:#111418}
 .confirm-overlay[hidden]{display:none}
 .confirm{background:var(--modal-bg);border-radius:24px;padding:24px;max-width:360px;width:100%;box-shadow:var(--shadow)}
 .confirm p{font-size:15px;line-height:1.5;margin-bottom:4px}
+
+
+/* ===== EVU CLUB: retention, daily quests and referrals ===== */
+.club-heading{display:flex;align-items:center;justify-content:space-between;margin:2px 0 20px}
+.club-heading .page-title{margin:5px 0 5px}
+.club-eyebrow,.club-kicker{display:block;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px}
+.club-heading-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--accent);font-size:30px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.club-loading{padding:34px 20px;text-align:center;color:var(--text-2);background:var(--card);border-radius:20px}
+.club-level-card{position:relative;overflow:hidden;padding:22px 22px 18px;border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 24%,var(--card)),var(--card) 68%);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--sep));box-shadow:var(--shadow);margin-bottom:12px}
+.club-level-card:after{content:"✦";position:absolute;right:24px;top:-22px;font-size:130px;line-height:1;color:color-mix(in srgb,var(--accent) 10%,transparent);pointer-events:none}
+.club-level-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.club-level-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:var(--accent);color:var(--bg);font-size:23px;flex-shrink:0}
+.club-level-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.club-level-meta strong{font-size:17px;font-weight:800}
+.club-level-meta>span:last-child{font-size:12px;color:var(--text-2)}
+.club-level-number{font-size:34px;font-weight:900;letter-spacing:-2px;color:var(--accent);font-variant-numeric:tabular-nums}
+.club-progress{height:9px;background:color-mix(in srgb,var(--text) 10%,transparent);border-radius:20px;overflow:hidden;position:relative;z-index:1}
+.club-progress span{height:100%;display:block;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));border-radius:inherit;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.club-level-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:11px;color:var(--text-2)}
+.club-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.club-stat-card{min-width:0;padding:14px 13px;border-radius:19px;background:var(--card);border:1px solid var(--sep);display:flex;flex-direction:column;gap:3px}
+.club-stat-icon{font-size:18px;margin-bottom:2px}
+.club-stat-card strong{font-size:23px;line-height:1.1;font-weight:850;font-variant-numeric:tabular-nums}
+.club-stat-card>span:last-child{font-size:11px;color:var(--text-2)}
+.club-section{margin:22px 0}
+.club-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.club-section-head h2{font-size:21px;letter-spacing:-.3px;margin-top:4px}
+.club-section-note{color:var(--text-2);font-size:12px;white-space:nowrap}
+.club-daily-card{padding:20px;border-radius:23px;background:var(--card);border:1px solid var(--sep)}
+.club-reward-chip{padding:7px 11px;border-radius:20px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-size:12px;font-weight:800;white-space:nowrap}
+.club-prompt{font-size:14px;line-height:1.5;color:var(--text-2);margin:4px 0 15px}
+.club-moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.club-mood{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 5px;border-radius:16px;background:var(--card-2);border:1px solid transparent;transition:transform .15s,border-color .15s,background .15s}
+.club-mood span{font-size:21px}.club-mood b{font-size:10px;font-weight:700;text-align:center;color:var(--text-2)}
+.club-mood:hover{transform:translateY(-2px)}.club-mood.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card-2))}.club-mood.selected b{color:var(--text)}
+.club-inline-status{margin-top:12px;color:var(--text-2);font-size:11px;line-height:1.45}
+.club-missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.club-mission{display:flex;align-items:flex-start;gap:11px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--sep);min-width:0}
+.club-mission__icon{width:37px;height:37px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:var(--card-2);font-size:17px}
+.club-mission__body{min-width:0;flex:1}.club-mission__title{font-size:13px;font-weight:800;line-height:1.25}.club-mission__desc{font-size:11px;color:var(--text-2);line-height:1.35;margin-top:4px}
+.club-mission__foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px;font-size:10px;color:var(--text-2)}
+.club-mission__reward{color:var(--accent);font-weight:800;white-space:nowrap}.club-mission.is-done{border-color:color-mix(in srgb,var(--accent) 38%,var(--sep))}.club-mission.is-done .club-mission__icon{background:color-mix(in srgb,var(--accent) 18%,var(--card-2))}
+.club-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.club-badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:13px 7px;border-radius:16px;background:var(--card);border:1px solid var(--sep);min-width:0}
+.club-badge__icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--card-2);font-size:17px;filter:grayscale(1);opacity:.5}
+.club-badge.unlocked .club-badge__icon{filter:none;opacity:1;background:color-mix(in srgb,var(--accent) 15%,var(--card-2))}
+.club-badge b{font-size:10px;line-height:1.2}.club-badge span:last-child{font-size:9px;color:var(--text-2);line-height:1.3}
+.club-invite-card{position:relative;overflow:hidden;padding:23px;border-radius:24px;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 28%,var(--card)),var(--card) 62%);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--sep));margin:26px 0}
+.club-invite-orbit{position:absolute;right:20px;top:10px;font-size:68px;color:color-mix(in srgb,var(--accent) 26%,transparent)}
+.club-invite-card h2{font-size:22px;margin:7px 0 8px;position:relative;z-index:1}.club-invite-card>p:not(.club-inline-status){max-width:540px;font-size:13px;line-height:1.5;color:var(--text-2);margin-bottom:16px;position:relative;z-index:1}.club-invite-card>p b{color:var(--text)}
+.club-ref-link{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 13px;border-radius:14px;background:var(--input-bg);border:1px solid var(--sep);min-width:0}
+.club-ref-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2);font-size:11px}
+.club-ref-link button{padding:9px 11px;border-radius:10px;background:var(--card-2);font-size:11px;font-weight:800;white-space:nowrap}
+.club-share-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px 18px;border-radius:15px;background:var(--accent);color:var(--bg);font-weight:850;font-size:14px;margin-top:10px;transition:transform .15s,filter .15s}
+.club-share-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.club-leaderboard{display:flex;flex-direction:column;gap:8px}
+.club-leader{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--card);border:1px solid var(--sep);border-radius:15px}
+.club-leader.is-me{border-color:color-mix(in srgb,var(--accent) 55%,var(--sep));background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.club-leader__rank{width:26px;height:26px;display:grid;place-items:center;flex-shrink:0;border-radius:9px;background:var(--card-2);font-size:11px;font-weight:900}
+.club-leader__name{flex:1;min-width:0;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.club-leader__level{font-size:10px;color:var(--text-2)}.club-leader__xp{font-size:12px;color:var(--accent);font-weight:800;white-space:nowrap}
+@media(max-width:640px){
+  .club-stats-grid{gap:7px}.club-stat-card{padding:12px 10px}.club-stat-card strong{font-size:20px}
+  .club-missions{grid-template-columns:1fr}.club-mood{padding:10px 3px}.club-mood b{font-size:9px}
+  .club-badges{grid-template-columns:repeat(2,minmax(0,1fr))}.club-level-card{padding:18px}.club-level-foot span:last-child{display:none}
+  .club-invite-card{padding:19px}.club-heading-mark{width:46px;height:46px}
+}
 
 /* ===== ПАРЯЩИЙ ПЛЕЕР ===== */
 .floating-player-container{position:fixed;bottom:80px;left:10px;right:10px;z-index:60;pointer-events:none;display:flex;justify-content:center}
