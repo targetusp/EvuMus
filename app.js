@@ -59,7 +59,7 @@
       communityState = await response.json();
       renderCommunity(communityState);
     } catch (error) {
-      console.warn('[EvuMusic] community load failed:', error);
+      console.warn('[Evu] community load failed:', error);
       if (loading) loading.textContent = 'Не удалось загрузить клуб. Попробуй открыть раздел ещё раз.';
     } finally {
       communityBusy = false;
@@ -81,7 +81,7 @@
         renderCommunity(communityState);
       }
     } catch (error) {
-      console.warn('[EvuMusic] community action failed:', error);
+      console.warn('[Evu] community action failed:', error);
     }
   }
 
@@ -158,7 +158,7 @@
   function shareCommunityInvite() {
     var link = communityState && communityState.invite_link;
     if (!link) { toast('Ссылка пока не готова'); return; }
-    var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Залетай в EvuMusic — там музыка, ежедневные миссии и свой клуб ✨');
+    var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Залетай в Evu — там музыка, ежедневные миссии и свой клуб ✨');
     if (TG && typeof TG.openTelegramLink === 'function') TG.openTelegramLink(shareUrl);
     else window.open(shareUrl, '_blank', 'noopener');
   }
@@ -287,7 +287,7 @@
       if (!response.ok) throw new Error(data.detail || data.error || 'send failed');
       toast('Ищу версию не из SoundCloud. Результат придёт в чат с ботом');
     } catch (e) {
-      console.error('[EvuMusic] send to chat failed:', e);
+      console.error('[Evu] send to chat failed:', e);
       toast('Не удалось отправить трек. Попробуй позже');
     }
   }
@@ -406,7 +406,7 @@
       var changed = !prev || JSON.stringify(prev) !== JSON.stringify(tracks);
       if (changed && inputValue() === query) renderSearch();
     }).catch(function (e) {
-      if (e && e.name !== 'AbortError') console.warn('[EvuMusic] search refresh:', e);
+      if (e && e.name !== 'AbortError') console.warn('[Evu] search refresh:', e);
     });
   }
 
@@ -424,7 +424,7 @@
     if (alternativeResolvePromises[key]) return alternativeResolvePromises[key];
     alternativeResolvePromises[key] = (async function () {
       try {
-        console.warn('[EvuMusic] resolving SoundCloud favorite from another source:', key, reason || '');
+        console.warn('[Evu] resolving SoundCloud favorite from another source:', key, reason || '');
         var duration = parseDuration(tr.dur || tr.duration) || (Number(tr.duration) || 0);
         var params = new URLSearchParams({ title: tr.title || '', artist: tr.artist || '', duration: String(duration), exclude_source: 'soundcloud' });
         var response = await fetch(API_URL + '/api/track/resolve?' + params.toString(), { cache: 'no-store' });
@@ -438,13 +438,13 @@
         fetch(API_URL + '/api/update_preview', {
           method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, getAuthHeader()),
           body: JSON.stringify({ id: key, title: tr.title, artist: tr.artist, preview: tr.preview, source: tr.source })
-        }).catch(function (e) { console.warn('[EvuMusic] alternative source save failed:', e); });
+        }).catch(function (e) { console.warn('[Evu] alternative source save failed:', e); });
         if (activeHls) { try { activeHls.destroy(); } catch (e) {} activeHls = null; }
         if (previewAudio) { try { previewAudio.pause(); previewAudio.removeAttribute('src'); previewAudio.load(); } catch (e) {} }
         previewAudio = null; previewTrackId = null; playPreview(tr);
         toast('SoundCloud недоступен — запускаю через другой источник');
         return true;
-      } catch (e) { console.warn('[EvuMusic] alternative source recovery failed:', e); return false; }
+      } catch (e) { console.warn('[Evu] alternative source recovery failed:', e); return false; }
     })();
     try { return await alternativeResolvePromises[key]; } finally { delete alternativeResolvePromises[key]; }
   }
@@ -477,10 +477,10 @@
           method: 'POST',
           headers: Object.assign({ 'Content-Type': 'application/json' }, getAuthHeader()),
           body: JSON.stringify({ id: String(oldId), title: tr.title, artist: tr.artist, preview: tr.preview, source: tr.source })
-        }).catch(function (error) { console.warn('[EvuMusic] preview save failed:', error); });
+        }).catch(function (error) { console.warn('[Evu] preview save failed:', error); });
         return true;
       } catch (error) {
-        console.warn('[EvuMusic] preview restore failed:', error);
+        console.warn('[Evu] preview restore failed:', error);
         if (!silent) toast('Не удалось восстановить ссылку на трек');
         return false;
       }
@@ -511,7 +511,7 @@
   function loaderSvg() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg>'; }
 
   function coverFallback(t) {
-    var title = String((t && t.title) || 'Без названия').slice(0, 48); var artist = String((t && t.artist) || 'EvuMusic').slice(0, 42);
+    var title = String((t && t.title) || 'Без названия').slice(0, 48); var artist = String((t && t.artist) || 'Evu').slice(0, 42);
     var hash = 0, seed = String((t && t.id) || title + artist);
     for (var i = 0; i < seed.length; i++) hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
     var hue = Math.abs(hash) % 360;
@@ -698,7 +698,7 @@
         if (reqId !== searchRequestId || (error && error.name === 'AbortError')) return;
         if (empty) { empty.hidden = false; empty.innerHTML = '<p>Не удалось выполнить поиск</p>'; }
         if (!res.children.length || res.querySelector('.search-hint')) res.innerHTML = '';
-        console.error('[EvuMusic] search failed:', error);
+        console.error('[Evu] search failed:', error);
       });
     }
     renderCollection();
@@ -950,7 +950,7 @@
   });
   var copyInviteButton = $('#clubCopyInvite'); if (copyInviteButton) copyInviteButton.addEventListener('click', copyCommunityInvite);
   var shareInviteButton = $('#clubShareInvite'); if (shareInviteButton) shareInviteButton.addEventListener('click', shareCommunityInvite);
-  var btnFeed = $('#btnFeedback'); if (btnFeed) btnFeed.addEventListener('click', function () { window.open('https://t.me/EvuMusic', '_blank'); });
+  var btnFeed = $('#btnFeedback'); if (btnFeed) btnFeed.addEventListener('click', function () { window.open('https://t.me/Evu', '_blank'); });
   
   var btnDel = $('#btnDelete'); if (btnDel) btnDel.addEventListener('click', function () { 
       showConfirm('Удалить кабинет?', function () { 
@@ -1028,12 +1028,12 @@
   // Загружаем hls.js заранее, а не после нажатия Play.
   // Иначе браузер может потерять пользовательский жест и заблокировать audio.play().
   loadHlsLibrary().catch(function (e) {
-    console.warn('[EvuMusic] HLS library preload failed:', e);
+    console.warn('[Evu] HLS library preload failed:', e);
   });
 
   function warmSoundCloud(tracks) {
     (tracks || []).filter(function (t) { return t.source === 'soundcloud'; }).slice(0, 12).forEach(function (t) {
-      resolveSoundCloud(String(t.id).replace(/^soundcloud_/, '')).catch(function (e) { console.warn('[EvuMusic] SoundCloud pre-resolve:', e); });
+      resolveSoundCloud(String(t.id).replace(/^soundcloud_/, '')).catch(function (e) { console.warn('[Evu] SoundCloud pre-resolve:', e); });
     });
   }
 
@@ -1049,13 +1049,13 @@
     }
     var trackId = String(t.id);
     var scId = String(t.ext_id || trackId.replace(/^soundcloud_/, ''));
-    console.warn('[EvuMusic] refreshing failed SoundCloud playback:', scId, reason || '');
+    console.warn('[Evu] refreshing failed SoundCloud playback:', scId, reason || '');
     resolveSoundCloud(scId, true).then(function (fresh) {
       if (previewTrackId !== trackId || !fresh || !fresh.url) return;
       if (fresh.type === 'hls') startHlsAudio(fresh.url, t, (retryCount || 0) + 1);
       else startAudio(fresh.url, t, (retryCount || 0) + 1);
     }).catch(function (error) {
-      console.error('[EvuMusic] SoundCloud playback refresh failed:', error);
+      console.error('[Evu] SoundCloud playback refresh failed:', error);
       if (previewTrackId === trackId) recoverSoundCloudAlternative(t, 'SoundCloud refresh failed').then(function (ok) {
         if (!ok && previewTrackId === trackId) toast('SoundCloud не смог воспроизвести трек, другой источник не найден');
       });
@@ -1138,14 +1138,14 @@
     } catch (error) {
       setPlayingUI(false);
       toast('Браузер не смог запустить воспроизведение');
-      console.error('[EvuMusic] audio.play failed:', error);
+      console.error('[Evu] audio.play failed:', error);
       return;
     }
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(function (error) {
         if (previewAudio !== audio) return;
         setPlayingUI(false);
-        console.error('[EvuMusic] audio.play rejected:', error);
+        console.error('[Evu] audio.play rejected:', error);
         toast(error && error.name === 'NotAllowedError'
           ? 'Браузер заблокировал запуск. Нажми Play ещё раз'
           : 'Не удалось запустить трек. Проверь соединение');
@@ -1193,12 +1193,12 @@
     audio.onerror = function () {
       if (previewAudio !== audio) return;
       if (hlsJsOwnsMedia) {
-        console.warn('[EvuMusic] transient media-element error while hls.js is active; waiting for HLS recovery');
+        console.warn('[Evu] transient media-element error while hls.js is active; waiting for HLS recovery');
         return;
       }
       setPlayingUI(false);
       var err = audio.error;
-      console.error('[EvuMusic] native HLS media element error:', err && { code: err.code, message: err.message, src: audio.currentSrc });
+      console.error('[Evu] native HLS media element error:', err && { code: err.code, message: err.message, src: audio.currentSrc });
       if (retrySoundCloudPlayback(t, retryCount, 'native HLS media error')) return;
       toast(err && err.code === 4 ? 'Браузер не поддерживает кодек этого HLS-потока' : 'Не удалось загрузить HLS-поток');
     };
@@ -1213,10 +1213,10 @@
       try { audio.load(); } catch (e) {}
       var nativePromise;
       try { nativePromise = audio.play(); }
-      catch (e) { console.error('[EvuMusic] native HLS play:', e); toast('Нажми Play ещё раз для запуска'); return; }
+      catch (e) { console.error('[Evu] native HLS play:', e); toast('Нажми Play ещё раз для запуска'); return; }
       if (nativePromise && nativePromise.catch) nativePromise.catch(function (e) {
         if (previewAudio !== audio) return;
-        console.error('[EvuMusic] native HLS play rejected:', e);
+        console.error('[Evu] native HLS play rejected:', e);
         toast(e && e.name === 'NotAllowedError' ? 'Браузер ждёт нажатия Play' : 'Не удалось начать HLS-воспроизведение');
       });
       return;
@@ -1225,7 +1225,7 @@
     function attachHls(Hls) {
       if (previewAudio !== audio) return;
       if (!Hls || !Hls.isSupported()) {
-        console.error('[EvuMusic] HLS.js/MSE unsupported', { mse: !!window.MediaSource, ua: navigator.userAgent });
+        console.error('[Evu] HLS.js/MSE unsupported', { mse: !!window.MediaSource, ua: navigator.userAgent });
         toast('В этом браузере нет поддержки HLS/MSE. Попробуй другой источник');
         return;
       }
@@ -1253,17 +1253,17 @@
       hls.on(Hls.Events.ERROR, function (_event, data) {
         if (!data || previewAudio !== audio) return;
         if (!data.fatal) {
-          console.warn('[EvuMusic] recoverable HLS event:', data.details || data.type || data);
+          console.warn('[Evu] recoverable HLS event:', data.details || data.type || data);
           return;
         }
-        console.error('[EvuMusic] fatal HLS error:', data);
+        console.error('[Evu] fatal HLS error:', data);
         if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !recoveredNetwork) {
           recoveredNetwork = true;
-          try { hls.startLoad(); return; } catch (e) { console.error('[EvuMusic] HLS network recovery failed:', e); }
+          try { hls.startLoad(); return; } catch (e) { console.error('[Evu] HLS network recovery failed:', e); }
         }
         if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recoveredMedia) {
           recoveredMedia = true;
-          try { hls.recoverMediaError(); return; } catch (e) { console.error('[EvuMusic] HLS media recovery failed:', e); }
+          try { hls.recoverMediaError(); return; } catch (e) { console.error('[Evu] HLS media recovery failed:', e); }
         }
         setPlayingUI(false);
         try { hls.destroy(); } catch (e) {}
@@ -1273,7 +1273,7 @@
         // forcing the user to select another track and come back.
         if (retryCount < 1 && t.source === 'soundcloud') {
           var retryId = String(t.ext_id || String(t.id).replace(/^soundcloud_/, ''));
-          console.warn('[EvuMusic] retrying SoundCloud HLS with a fresh manifest:', retryId);
+          console.warn('[Evu] retrying SoundCloud HLS with a fresh manifest:', retryId);
           setTimeout(function () {
             if (previewTrackId !== String(t.id)) return;
             resolveSoundCloud(retryId, true).then(function (fresh) {
@@ -1281,7 +1281,7 @@
               if (fresh && fresh.url) startHlsAudio(fresh.url, t, retryCount + 1);
               else throw new Error('Fresh HLS URL is empty');
             }).catch(function (retryError) {
-              console.error('[EvuMusic] HLS refresh retry failed:', retryError);
+              console.error('[Evu] HLS refresh retry failed:', retryError);
               if (previewTrackId === String(t.id)) toast('Не удалось загрузить HLS-поток. Нажми Play ещё раз');
             });
           }, 500);
@@ -1307,10 +1307,10 @@
         // browser deferred it until MediaSource opened, retry once when ready.
         if (audio.paused) {
           var p;
-          try { p = audio.play(); } catch (e) { console.warn('[EvuMusic] HLS delayed play:', e); return; }
+          try { p = audio.play(); } catch (e) { console.warn('[Evu] HLS delayed play:', e); return; }
           if (p && p.catch) p.catch(function (e) {
             if (previewAudio === audio) {
-              console.warn('[EvuMusic] HLS delayed play blocked:', e);
+              console.warn('[Evu] HLS delayed play blocked:', e);
               if (e && e.name === 'NotAllowedError') toast('Нажми Play ещё раз, чтобы разрешить запуск');
             }
           });
@@ -1322,9 +1322,9 @@
       // the user gesture on desktop browsers; MANIFEST_PARSED retries if needed.
       var playPromise;
       try { playPromise = audio.play(); }
-      catch (e) { console.warn('[EvuMusic] initial HLS play deferred:', e); }
+      catch (e) { console.warn('[Evu] initial HLS play deferred:', e); }
       if (playPromise && playPromise.catch) playPromise.catch(function (e) {
-        if (previewAudio === audio) console.warn('[EvuMusic] initial HLS play rejected:', e);
+        if (previewAudio === audio) console.warn('[Evu] initial HLS play rejected:', e);
       });
     }
 
@@ -1332,7 +1332,7 @@
       attachHls(window.Hls);
     } else {
       loadHlsLibrary().then(attachHls).catch(function (e) {
-        console.error('[EvuMusic] HLS library unavailable:', e);
+        console.error('[Evu] HLS library unavailable:', e);
         if (previewAudio === audio) toast('Не удалось загрузить HLS-модуль. Обнови страницу');
       });
     }
@@ -1353,7 +1353,7 @@
         var resumePromise = previewAudio.play();
         if (resumePromise && resumePromise.catch) {
           resumePromise.catch(function (error) {
-            console.error('[EvuMusic] resume failed:', error);
+            console.error('[Evu] resume failed:', error);
             toast(error && error.name === 'NotSupportedError' ? 'Источник отдал неподдерживаемый аудиоформат' : 'Не удалось продолжить воспроизведение');
           });
         }
@@ -1383,13 +1383,13 @@
           if (resolved.type === 'hls') startHlsAudio(resolved.url, t);
           else startAudio(resolved.url || t.preview, t);
         }).catch(function (e) {
-          console.warn('[EvuMusic] SoundCloud resolve failed; retrying with fresh metadata:', e);
+          console.warn('[Evu] SoundCloud resolve failed; retrying with fresh metadata:', e);
           resolveSoundCloud(scId, true).then(function (fresh) {
             if (previewTrackId && previewTrackId !== String(t.id)) return;
             if (fresh.type === 'hls') startHlsAudio(fresh.url, t);
             else startAudio(fresh.url || t.preview, t);
           }).catch(function (retryError) {
-            console.error('[EvuMusic] SoundCloud resolve retry failed:', retryError);
+            console.error('[Evu] SoundCloud resolve retry failed:', retryError);
             if (previewTrackId === String(t.id)) recoverSoundCloudAlternative(t, 'SoundCloud resolve failed').then(function (ok) {
               if (!ok && previewTrackId === String(t.id)) toast('SoundCloud не смог подготовить трек, другой источник не найден');
             });
@@ -1455,7 +1455,7 @@
         var tr = findTrack(previewTrackId);
         var dur = playerDuration(previewAudio, tr);
         if (dur > 0) {
-          try { previewAudio.currentTime = p * dur; } catch (e) { console.warn('[EvuMusic] seek failed:', e); }
+          try { previewAudio.currentTime = p * dur; } catch (e) { console.warn('[Evu] seek failed:', e); }
         }
     }
   }
@@ -1466,7 +1466,7 @@
   window.addEventListener('touchmove', function (e) { if (seekDrag && e.touches[0]) seekByPoint(e.touches[0].clientX); });
   window.addEventListener('touchend', function () { if (seekDrag) { seekDrag = false; var pr = $('#playerProgress'); if(pr) pr.classList.remove('dragging'); } });
 
-  var pToggle = $('#playerToggle'); if (pToggle) pToggle.addEventListener('click', function () { if (previewAudio) { if (previewAudio.paused) { var p = previewAudio.play(); if (p && p.catch) p.catch(function (error) { setPlayingUI(false); console.error('[EvuMusic] toggle play failed:', error); toast(error && error.name === 'NotSupportedError' ? 'Источник отдал неподдерживаемый аудиоформат' : 'Не удалось продолжить воспроизведение'); }); } else { previewAudio.pause(); setPlayingUI(false); } return; } setPlayingUI(false); });
+  var pToggle = $('#playerToggle'); if (pToggle) pToggle.addEventListener('click', function () { if (previewAudio) { if (previewAudio.paused) { var p = previewAudio.play(); if (p && p.catch) p.catch(function (error) { setPlayingUI(false); console.error('[Evu] toggle play failed:', error); toast(error && error.name === 'NotSupportedError' ? 'Источник отдал неподдерживаемый аудиоформат' : 'Не удалось продолжить воспроизведение'); }); } else { previewAudio.pause(); setPlayingUI(false); } return; } setPlayingUI(false); });
 
   var volume = 100; var lastVolume = 100;
   try { var savedVol = parseInt(localStorage.getItem('evu_volume') || '100', 10); if (savedVol >= 0 && savedVol <= 100) volume = savedVol; if (volume > 0) lastVolume = volume; } catch (e) {}
@@ -1505,11 +1505,11 @@
       subscriptionButton.disabled = true;
       subscriptionButton.textContent = 'Проверяем…';
     }
-    setSubscriptionMessage('Проверяем подписку на @EvuMusic…');
+    setSubscriptionMessage('Проверяем подписку на @Evu…');
 
     try {
       if (!TG || !TG.initData) {
-        lockForSubscription('Открой EvuMusic через Telegram, чтобы подтвердить подписку.');
+        lockForSubscription('Открой Evu через Telegram, чтобы подтвердить подписку.');
         return false;
       }
 
@@ -1542,7 +1542,7 @@
       return false;
 
     } catch (error) {
-      console.error('[EvuMusic] subscription check failed:', error);
+      console.error('[Evu] subscription check failed:', error);
       lockForSubscription('Не удалось связаться с сервером. Попробуй проверить подписку ещё раз.');
       return false;
 

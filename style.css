@@ -403,3 +403,197 @@ html[data-theme="purple"] .logo__music,html[data-theme="emerald"] .logo__music,h
   opacity: 1;
   transform: translateY(0);
 }
+
+/* =========================================================
+   EVU DIGITAL SPACE — tap, arcade, wellbeing, habits, quiz, memes, AI
+   ========================================================= */
+.logo__music{font-size:12px;letter-spacing:.4px;font-weight:650;opacity:.58;margin-left:6px}
+.nav__icon-emoji{width:22px;min-width:22px;height:22px;display:grid;place-items:center;font-size:19px;line-height:1}
+.evu-page-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:6px 0 24px}
+.evu-page-head .page-title{margin:5px 0 6px;font-size:30px;letter-spacing:-.8px}
+.evu-kicker{display:block;color:var(--accent);font-size:10px;letter-spacing:2px;font-weight:850}
+.evu-head-mark{width:64px;height:64px;flex-shrink:0;display:grid;place-items:center;border-radius:22px;font-size:30px;background:linear-gradient(145deg,var(--card-2),color-mix(in srgb,var(--accent) 18%,var(--card)));border:1px solid var(--sep);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.evu-muted{color:var(--text-2);font-size:12px}
+.evu-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}
+.evu-section-title h2{font-size:21px;font-weight:800;margin-top:4px}
+.evu-local-note,.evu-ai-privacy{color:var(--text-2);font-size:11px;line-height:1.55;margin:16px 2px 4px}
+.evu-feature-placeholder{grid-column:1/-1;padding:28px 20px;border:1px dashed var(--sep);border-radius:20px;color:var(--text-2);text-align:center;line-height:1.5;background:var(--card)}
+
+/* Tap game */
+.evu-tap-dashboard{padding:22px 24px;border-radius:26px;background:radial-gradient(circle at 85% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 42%),linear-gradient(135deg,var(--card),var(--card-2));border:1px solid var(--sep);box-shadow:0 18px 48px rgba(0,0,0,.16)}
+.evu-tap-balance{display:flex;flex-direction:column;align-items:center;gap:3px}
+.evu-tap-balance>span{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--text-2)}
+.evu-tap-balance strong{font-size:clamp(35px,7vw,52px);letter-spacing:-2px;font-weight:900;font-variant-numeric:tabular-nums}
+.evu-tap-balance small{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:900}
+.evu-tap-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 14px}
+.evu-tap-stats div{padding:12px 8px;border-radius:15px;background:color-mix(in srgb,var(--bg) 68%,transparent);display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.evu-tap-stats span{font-size:10px;color:var(--text-2)}
+.evu-tap-stats b{font-size:14px;font-variant-numeric:tabular-nums}
+.evu-energy-track,.evu-health-progress,.evu-quiz-progress{height:8px;border-radius:99px;background:var(--sep);overflow:hidden}
+.evu-energy-track span,.evu-health-progress span,.evu-quiz-progress span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 50%,#80e6c2));transition:width .2s ease}
+.evu-tap-stage{height:360px;margin:18px 0 6px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 14%,var(--card)) 0%,var(--bg) 68%);border:1px solid var(--sep)}
+.evu-tap-orbit{position:absolute;width:270px;height:270px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none}
+.evu-orbit-one{transform:scale(1.14);border-style:dashed;animation:evu-orbit-spin 28s linear infinite}
+.evu-orbit-two{transform:scale(.87);border-color:color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 0 48px color-mix(in srgb,var(--accent) 12%,transparent)}
+@keyframes evu-orbit-spin{to{transform:scale(1.14) rotate(360deg)}}
+.evu-coin-button{position:relative;z-index:2;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff3b0,#f2b52f 42%,#a65b12 100%);box-shadow:0 0 0 8px rgba(255,204,78,.10),0 0 0 18px rgba(255,204,78,.055),0 22px 48px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.85),inset 0 -9px 16px rgba(111,56,0,.5);transition:transform .1s ease;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.evu-coin-button:active{transform:scale(.94)}
+.evu-coin-glow{position:absolute;inset:12px;border-radius:50%;border:2px solid rgba(255,255,255,.48);box-shadow:inset 0 0 0 5px rgba(255,255,255,.1)}
+.evu-coin-inner{width:142px;height:142px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:4px solid rgba(255,255,255,.65);background:radial-gradient(circle at 35% 24%,#fff2bb,#eaa82b 54%,#9c5012);color:#5b300b;box-shadow:inset 0 2px 10px rgba(255,255,255,.7),inset 0 -8px 12px rgba(92,45,0,.3)}
+.evu-coin-inner b{font-size:38px;letter-spacing:-2px;font-weight:1000;text-shadow:0 1px rgba(255,255,255,.7)}
+.evu-coin-inner small{font-size:10px;letter-spacing:4px;font-weight:1000}
+.evu-coin-inner.tap-hit{animation:evu-coin-hit .16s ease}
+@keyframes evu-coin-hit{50%{transform:scale(.9) rotate(-5deg)}}
+.evu-tap-hint{position:relative;z-index:2;margin-top:24px;font-size:12px;color:var(--text-2);text-align:center;padding:0 14px}
+.evu-daily-reward{position:absolute;z-index:3;bottom:15px;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:var(--card);border:1px solid var(--sep);font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.evu-daily-reward b{color:var(--accent)}.evu-daily-reward:disabled{opacity:.65}
+.evu-tap-float{position:absolute;z-index:4;color:#ffdf75;font-weight:1000;font-size:22px;text-shadow:0 2px 8px rgba(0,0,0,.75);pointer-events:none;animation:evu-float-up .85s ease-out forwards}
+@keyframes evu-float-up{to{opacity:0;transform:translate(-50%,-70px) scale(1.2)}}
+.evu-upgrades{display:grid;grid-template-columns:1fr;gap:10px}
+.evu-upgrade-card{display:flex;align-items:center;gap:13px;padding:15px;border-radius:20px;background:var(--card);border:1px solid var(--sep)}
+.evu-upgrade-icon{width:46px;height:46px;flex-shrink:0;border-radius:15px;background:var(--card-2);display:grid;place-items:center;font-size:22px}
+.evu-upgrade-card>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.evu-upgrade-card b{font-size:14px}.evu-upgrade-card small{font-size:11px;color:var(--text-2)}.evu-upgrade-card strong{font-size:11px;color:var(--accent)}
+.evu-upgrade-card button{padding:10px 13px;border-radius:13px;background:var(--btn-bg);color:var(--btn-text);font-size:11px;font-weight:800;white-space:nowrap}
+.evu-upgrade-card button:disabled{opacity:.4}
+
+/* Mini games */
+.evu-game-tabs{display:flex;gap:8px;padding:5px;border-radius:17px;background:var(--card);border:1px solid var(--sep);margin-bottom:16px;overflow:auto}
+.evu-game-tab{flex:1;min-width:105px;padding:11px 10px;border-radius:13px;font-size:12px;font-weight:750;color:var(--text-2);white-space:nowrap}
+.evu-game-tab.active{background:var(--pill-bg);color:var(--pill-text)}
+.evu-game-panel{padding:19px;border-radius:24px;background:var(--card);border:1px solid var(--sep)}
+.evu-game-panel[hidden]{display:none}
+.evu-game-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.evu-game-intro b{font-size:17px}.evu-game-intro p{font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.4}
+.evu-game-score{font-size:11px;color:var(--accent);font-weight:850;white-space:nowrap;padding:7px 10px;border-radius:99px;background:var(--card-2)}
+.evu-memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.evu-memory-card{aspect-ratio:1;border-radius:17px;background:linear-gradient(145deg,var(--card-2),color-mix(in srgb,var(--accent) 10%,var(--card-2)));border:1px solid var(--sep);font-size:clamp(22px,5vw,34px);font-weight:800;display:grid;place-items:center;transition:transform .16s,background .16s;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.evu-memory-card:active{transform:scale(.94)}.evu-memory-card.is-open{background:var(--bg);border-color:var(--accent)}.evu-memory-card.is-matched{background:color-mix(in srgb,#37c98b 18%,var(--card));border-color:#37c98b;opacity:.75}
+.evu-game-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;color:var(--text-2);font-size:11px}
+.evu-small-btn{padding:10px 14px;border-radius:12px;background:var(--card-2);font-size:11px;font-weight:750}
+.evu-reaction-pad{width:100%;min-height:240px;border-radius:22px;background:#283443;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:4px 0 15px;transition:background .15s}
+.evu-reaction-pad[data-state="waiting"]{background:#9a4a44}.evu-reaction-pad[data-state="ready"]{background:#178b59}
+.evu-reaction-pad strong{font-size:26px;font-weight:900}.evu-reaction-pad small{font-size:12px;opacity:.8}
+.evu-wide-btn{margin-top:2px}.evu-rps-result{min-height:90px;display:grid;place-items:center;text-align:center;padding:18px;border-radius:18px;background:var(--card-2);font-weight:800;line-height:1.5}
+.evu-rps-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.evu-rps-choices button{min-height:96px;border-radius:18px;background:var(--bg);border:1px solid var(--sep);font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.evu-rps-choices small{font-size:10px;color:var(--text-2);font-weight:700}
+
+/* Health */
+.evu-health-date{font-size:12px;text-transform:capitalize;color:var(--text-2);margin:-12px 0 14px}
+.evu-health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.evu-health-card{padding:17px;border-radius:21px;background:var(--card);border:1px solid var(--sep);min-width:0}
+.evu-health-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;margin-bottom:15px}
+.evu-health-card-head b{font-size:10px;color:var(--text-2);font-weight:650}
+.evu-water-glasses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:15px}
+.evu-water-glasses button{height:38px;border-radius:11px;background:var(--card-2);font-size:17px;opacity:.3;filter:grayscale(1);transition:.15s}
+.evu-water-glasses button.is-filled{opacity:1;filter:none;background:color-mix(in srgb,#42bfe7 17%,var(--card-2));border:1px solid color-mix(in srgb,#42bfe7 32%,transparent)}
+.evu-health-card>small{display:block;font-size:10px;color:var(--text-2);margin-top:10px}
+.evu-health-input-row{display:flex;align-items:center;gap:7px;padding:13px 12px;border-radius:13px;background:var(--card-2)}
+.evu-health-input-row input{width:100%;min-width:0;background:transparent;outline:none;font-size:23px;font-weight:850;font-variant-numeric:tabular-nums}
+.evu-health-input-row input::placeholder{color:var(--text-2);opacity:.55}.evu-health-input-row span{font-size:10px;color:var(--text-2);white-space:nowrap}
+.evu-mood-card{margin-top:12px}.evu-mood-picks{display:flex;justify-content:space-between;gap:8px}
+.evu-mood-picks button{flex:1;min-width:0;padding:12px 3px;border-radius:14px;background:var(--card-2);font-size:23px;opacity:.55;filter:grayscale(1);transition:.15s}
+.evu-mood-picks button.selected{opacity:1;filter:none;background:color-mix(in srgb,var(--accent) 18%,var(--card-2));outline:1px solid var(--accent);transform:translateY(-2px)}
+.evu-week-chart{height:140px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end}
+.evu-week-day{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px}
+.evu-week-bar{height:100px;width:100%;max-width:26px;border-radius:9px;background:var(--card-2);display:flex;align-items:end;overflow:hidden}
+.evu-week-bar span{display:block;width:100%;min-height:3px;border-radius:9px;background:linear-gradient(0deg,var(--accent),color-mix(in srgb,var(--accent) 35%,#72e3b4));transition:height .25s}
+.evu-week-day small{font-size:9px;color:var(--text-2);text-transform:capitalize}
+.evu-week-legend{display:flex;justify-content:space-between;gap:10px;margin-top:17px;padding-top:13px;border-top:1px solid var(--sep);font-size:10px;color:var(--text-2)}.evu-week-legend b{color:var(--text)}
+
+/* Habits */
+.evu-habit-summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 21px;border-radius:22px;background:var(--card);border:1px solid var(--sep);margin-bottom:13px}
+.evu-habit-summary>div:first-child{display:flex;flex-direction:column;gap:5px}.evu-habit-summary span{font-size:11px;color:var(--text-2)}.evu-habit-summary strong{font-size:28px;font-weight:900}
+.evu-habit-summary-ring{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0%,var(--card-2) 0);position:relative}
+.evu-habit-summary-ring:before{content:"";position:absolute;inset:6px;background:var(--card);border-radius:50%}.evu-habit-summary-ring b{position:relative;font-size:12px}
+.evu-habit-add{display:flex;gap:8px;padding:9px;border-radius:17px;background:var(--card);border:1px solid var(--sep);margin-bottom:15px}
+.evu-habit-add input{flex:1;min-width:0;padding:9px 6px;background:transparent;outline:none;font-size:13px}.evu-habit-add select{width:48px;border:0;border-radius:11px;background:var(--card-2);font-size:18px;text-align:center}.evu-habit-add button{padding:0 13px;border-radius:12px;background:var(--btn-bg);color:var(--btn-text);font-size:11px;font-weight:800;white-space:nowrap}
+.evu-habit-list{display:flex;flex-direction:column;gap:9px}
+.evu-habit-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--sep);transition:opacity .2s}
+.evu-habit-card.is-done{border-color:color-mix(in srgb,#2fc58c 45%,var(--sep));background:color-mix(in srgb,#2fc58c 6%,var(--card))}
+.evu-habit-check{width:30px;height:30px;flex-shrink:0;border-radius:10px;background:var(--card-2);border:1px solid var(--sep);font-weight:900;color:#fff}
+.evu-habit-card.is-done .evu-habit-check{background:#22ae78;border-color:#22ae78}
+.evu-habit-emoji{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--card-2);font-size:21px}
+.evu-habit-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.evu-habit-body b{font-size:13px;overflow-wrap:anywhere}.evu-habit-body small{font-size:10px;color:var(--text-2)}
+.evu-habit-delete{width:28px;height:28px;border-radius:9px;color:var(--text-2);font-size:20px}.evu-habit-delete:hover{background:var(--card-2);color:var(--danger)}
+
+/* Quiz */
+.evu-quiz-config,.evu-quiz-result{padding:21px;border-radius:23px;background:var(--card);border:1px solid var(--sep)}
+.evu-quiz-config label,.evu-meme-toolbar label{display:flex;flex-direction:column;gap:8px;margin-bottom:13px;font-size:11px;color:var(--text-2);font-weight:750}
+.evu-quiz-config select,.evu-meme-toolbar select{width:100%;padding:14px 13px;border-radius:13px;background:var(--card-2);outline:none;color:var(--text);font-size:13px;border:1px solid var(--sep)}
+.evu-quiz-credit{font-size:10px;color:var(--text-2);line-height:1.5;margin-top:12px}
+.evu-quiz-stage{padding:21px;border-radius:23px;background:var(--card);border:1px solid var(--sep)}
+.evu-quiz-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--text-2);margin-bottom:12px}.evu-quiz-top b{color:var(--accent)}
+.evu-quiz-progress{height:6px;margin-bottom:22px}.evu-quiz-question{font-size:19px;font-weight:850;line-height:1.4;margin-bottom:20px;overflow-wrap:anywhere}
+.evu-quiz-answers{display:flex;flex-direction:column;gap:9px}.evu-quiz-answers button{padding:14px 15px;border-radius:14px;text-align:left;background:var(--card-2);border:1px solid var(--sep);font-size:13px;line-height:1.4;transition:.15s}.evu-quiz-answers button:disabled{opacity:1}.evu-quiz-answers button.is-correct{border-color:#2ab77e;background:color-mix(in srgb,#2ab77e 15%,var(--card-2))}.evu-quiz-answers button.is-wrong{border-color:#e15f67;background:color-mix(in srgb,#e15f67 12%,var(--card-2))}
+.evu-quiz-feedback{min-height:28px;margin:13px 0 8px;font-size:12px;color:var(--text-2);line-height:1.4}
+.evu-quiz-result{text-align:center;padding:34px 22px}.evu-result-icon{font-size:42px;margin-bottom:12px}.evu-quiz-result h2{font-size:23px;margin:8px 0}.evu-quiz-result>strong{display:block;font-size:42px;color:var(--accent);font-weight:950;margin:10px 0}.evu-quiz-result p{font-size:12px;color:var(--text-2);margin-bottom:20px}
+
+/* Memes */
+.evu-meme-toolbar{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--sep);margin-bottom:15px}
+.evu-meme-toolbar label{margin:0;min-width:0}.evu-meme-toolbar button{padding:13px 15px;white-space:nowrap;font-size:11px}
+.evu-meme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.evu-meme-card{min-width:0;border-radius:19px;overflow:hidden;background:var(--card);border:1px solid var(--sep);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.evu-meme-card a{display:block}.evu-meme-card img{width:100%;height:210px;object-fit:cover;background:var(--card-2)}
+.evu-meme-title{display:block;padding:11px 12px 5px;font-size:12px;line-height:1.4;font-weight:750;overflow-wrap:anywhere}
+.evu-meme-meta{display:flex;justify-content:space-between;gap:8px;padding:6px 12px 12px;font-size:10px;color:var(--text-2)}.evu-meme-meta b{color:var(--accent)}
+
+/* AI assistant */
+.evu-ai-status{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--sep);margin-bottom:12px}
+.evu-ai-pulse{width:9px;height:9px;border-radius:50%;background:#32c98b;box-shadow:0 0 0 5px color-mix(in srgb,#32c98b 16%,transparent);flex-shrink:0}
+.evu-ai-status>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.evu-ai-status b{font-size:11px}.evu-ai-status small{font-size:9px;color:var(--text-2)}
+.evu-ai-status button{font-size:10px;color:var(--text-2);padding:8px;border-radius:9px;background:var(--card-2)}
+.evu-ai-prompts{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
+.evu-ai-prompts button{flex-shrink:0;padding:9px 12px;border-radius:99px;background:var(--card);border:1px solid var(--sep);font-size:10px;font-weight:700;white-space:nowrap}
+.evu-ai-chat{height:min(48vh,480px);min-height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:15px 2px;scroll-behavior:smooth}
+.evu-ai-welcome{margin:auto;padding:25px 20px;text-align:center;border-radius:21px;background:var(--card);border:1px solid var(--sep);max-width:420px}
+.evu-ai-welcome>span{display:grid;place-items:center;width:45px;height:45px;border-radius:15px;background:var(--pill-bg);color:var(--pill-text);font-size:23px;margin:0 auto 12px}
+.evu-ai-welcome b{font-size:15px}.evu-ai-welcome p{font-size:12px;color:var(--text-2);line-height:1.55;margin-top:7px}
+.evu-ai-line{display:flex;align-items:flex-start;gap:8px;max-width:94%}.evu-ai-line.is-user{align-self:flex-end;flex-direction:row-reverse}
+.evu-ai-avatar{width:28px;height:28px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;background:var(--card-2);font-size:12px;font-weight:800}
+.evu-ai-line.is-assistant .evu-ai-avatar{background:var(--pill-bg);color:var(--pill-text)}
+.evu-ai-bubble{min-width:0;padding:11px 13px;border-radius:16px;background:var(--card);border:1px solid var(--sep);font-size:12px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.evu-ai-line.is-user .evu-ai-bubble{background:var(--pill-bg);color:var(--pill-text);border-color:transparent}
+.evu-ai-bubble p{margin:0}.evu-ai-pending{align-self:flex-start;margin-left:36px;padding:10px 13px;border-radius:13px;background:var(--card);color:var(--text-2);font-size:11px;animation:evu-pulse 1.2s infinite}
+@keyframes evu-pulse{50%{opacity:.5}}
+.evu-ai-compose{display:flex;align-items:end;gap:9px;padding:9px;border-radius:18px;background:var(--card);border:1px solid var(--sep);box-shadow:0 9px 28px rgba(0,0,0,.12)}
+.evu-ai-compose textarea{flex:1;min-width:0;resize:vertical;max-height:130px;min-height:40px;padding:9px;background:transparent;outline:none;border:0;color:var(--text);font-size:13px;line-height:1.4}
+.evu-ai-compose button{width:42px;height:42px;flex-shrink:0;border-radius:14px;background:var(--btn-bg);color:var(--btn-text);font-size:21px;font-weight:900}.evu-ai-compose button:disabled{opacity:.5}
+.evu-ai-privacy{font-size:10px}
+
+@media(max-width:640px){
+  .logo__music{display:none}
+  .evu-page-head .page-title{font-size:25px}
+  .evu-head-mark{width:52px;height:52px;border-radius:17px;font-size:25px}
+  .evu-tap-dashboard{padding:18px 15px}.evu-tap-stage{height:330px}
+  .evu-coin-button{width:174px;height:174px}.evu-coin-inner{width:130px;height:130px}
+  .evu-health-grid{grid-template-columns:1fr 1fr;gap:8px}.evu-health-card{padding:13px}.evu-health-card-head{font-size:11px;align-items:flex-start;flex-direction:column;gap:4px}
+  .evu-meme-grid{grid-template-columns:1fr}.evu-meme-card img{height:auto;max-height:320px;object-fit:contain}
+  .evu-game-panel{padding:14px}.evu-memory-grid{gap:6px}.evu-memory-card{border-radius:12px}
+  .evu-habit-add{gap:5px}.evu-habit-add button{padding:0 10px}
+  .evu-ai-chat{height:44vh;min-height:220px}.evu-meme-toolbar{grid-template-columns:1fr}.evu-meme-toolbar button{width:100%}
+}
+
+
+/* Evu planner */
+.evu-planner-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.evu-planner-card{padding:18px;border-radius:21px;background:var(--card);border:1px solid var(--sep);min-width:0}
+.evu-planner-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.evu-planner-card-head h2{font-size:18px;margin-top:3px}.evu-planner-card-head>span{font-size:10px;color:var(--text-2)}
+.evu-task-add{display:flex;gap:7px;padding:7px;border-radius:14px;background:var(--card-2);border:1px solid var(--sep);margin-bottom:12px}
+.evu-task-add input{flex:1;min-width:0;padding:8px;background:transparent;outline:0;font-size:12px}.evu-task-add button{width:35px;height:35px;border-radius:11px;background:var(--btn-bg);color:var(--btn-text);font-size:23px;line-height:1}
+.evu-task-list{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow-y:auto}
+.evu-task-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:13px;background:var(--card-2);font-size:12px;line-height:1.4}
+.evu-task-row>span{flex:1;overflow-wrap:anywhere}.evu-task-row.is-done>span{text-decoration:line-through;opacity:.55}
+.evu-task-check{width:23px;height:23px;flex-shrink:0;border-radius:8px;border:1px solid var(--sep);background:var(--card);color:#fff;font-weight:900}.evu-task-row.is-done .evu-task-check{background:#22ae78;border-color:#22ae78}
+.evu-task-remove{width:24px;height:24px;flex-shrink:0;border-radius:8px;color:var(--text-2);font-size:18px}.evu-task-remove:hover{color:var(--danger);background:var(--card)}
+.evu-clear-done{padding:8px 0 0;color:var(--text-2);font-size:10px}
+.evu-focus-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:13px;background:var(--card-2)}
+.evu-focus-modes button{padding:9px 5px;border-radius:10px;font-size:10px;font-weight:750;color:var(--text-2)}.evu-focus-modes button.is-active{background:var(--pill-bg);color:var(--pill-text)}
+.evu-focus-clock{padding:18px 0 11px;text-align:center;font-size:52px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.evu-focus-track{height:6px;border-radius:99px;background:var(--card-2);overflow:hidden}.evu-focus-track span{display:block;width:0;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s linear}
+.evu-focus-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.evu-focus-controls button{padding:11px;border-radius:12px;background:var(--btn-bg);color:var(--btn-text);font-size:11px;font-weight:800}.evu-focus-controls button+button{background:var(--card-2);color:var(--text)}
+.evu-focus-sessions{text-align:center;margin-top:13px;font-size:10px;color:var(--text-2)}.evu-focus-sessions b{color:var(--accent)}
+.evu-notes-card textarea{width:100%;min-height:155px;resize:vertical;padding:14px;border:1px solid var(--sep);border-radius:14px;background:var(--card-2);outline:0;color:var(--text);font-size:12px;line-height:1.6}
+@media(max-width:640px){.evu-planner-grid{grid-template-columns:1fr}.evu-focus-clock{font-size:46px}.evu-notes-card textarea{min-height:125px}}

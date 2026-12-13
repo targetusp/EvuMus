@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1622">
-  <title>EvuMusic</title>
+  <title>Evu — твой цифровой мир</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="player-fix.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -50,7 +50,7 @@
   <section id="subscriptionGate" role="dialog" aria-modal="true" aria-labelledby="subscriptionTitle">
     <div class="subscription-card">
       <div class="subscription-logo">E</div>
-      <h1 id="subscriptionTitle">Подпишись на EvuMusic</h1>
+      <h1 id="subscriptionTitle">Подпишись на канал</h1>
       <p>Чтобы пользоваться плеером, подпишись на наш Telegram-канал. После подписки нажми кнопку проверки.</p>
       <a class="subscription-action subscription-join" href="https://t.me/EvuMusic" target="_blank" rel="noopener noreferrer">Подписаться на канал ↗</a>
       <button class="subscription-action subscription-check" id="checkSubscriptionBtn" type="button">Проверить подписку</button>
@@ -62,7 +62,7 @@
     <button class="tg-header__btn" aria-label="Назад">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <span class="tg-header__title">EvuMusic</span>
+    <span class="tg-header__title">Evu</span>
     <div class="tg-header__right">
       <button class="tg-header__btn" aria-label="Меню">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
@@ -75,7 +75,7 @@
 
   <div class="app">
     <aside class="sidebar" id="sidebar">
-      <div class="logo"><span class="logo__evu">Evu</span><span class="logo__music">Music</span></div>
+      <div class="logo"><span class="logo__evu">Evu</span><span class="logo__music">· your space</span></div>
 
       <nav class="nav">
         <button class="nav__item active" data-page="mymusic">
@@ -98,6 +98,14 @@
           <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4" stroke="currentColor" stroke-width="1.5"/></svg>
           <span>Альбомы</span>
         </button>
+        <button class="nav__item" data-page="tap"><span class="nav__icon-emoji">🪙</span><span>Тапалка</span></button>
+        <button class="nav__item" data-page="games"><span class="nav__icon-emoji">🎮</span><span>Игры</span></button>
+        <button class="nav__item" data-page="health"><span class="nav__icon-emoji">💚</span><span>Здоровье</span></button>
+        <button class="nav__item" data-page="habits"><span class="nav__icon-emoji">✅</span><span>Привычки</span></button>
+        <button class="nav__item" data-page="quiz"><span class="nav__icon-emoji">🧠</span><span>Викторины</span></button>
+        <button class="nav__item" data-page="memes"><span class="nav__icon-emoji">😂</span><span>Мемы</span></button>
+        <button class="nav__item" data-page="ai"><span class="nav__icon-emoji">✨</span><span>ИИ-помощник</span></button>
+        <button class="nav__item" data-page="planner"><span class="nav__icon-emoji">📅</span><span>Планер</span></button>
         <button class="nav__item" data-page="settings">
           <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <span>Настройки</span>
@@ -114,9 +122,9 @@
 
       <!-- МОЯ МУЗЫКА -->
       <section class="page active" id="page-mymusic">
-        <a class="support-banner" href="https://www.donationalerts.com/r/evumusic" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект EvuMusic на DonationAlerts">
+        <a class="support-banner" href="https://www.donationalerts.com/r/evumusic" target="_blank" rel="noopener noreferrer" aria-label="Поддержать проект Evu на DonationAlerts">
           <span class="support-banner__content">
-            <span class="support-banner__eyebrow">EVUMUSIC COMMUNITY</span>
+            <span class="support-banner__eyebrow">EVU COMMUNITY</span>
             <strong class="support-banner__title">Поддержать<br>проект</strong>
             <span class="support-banner__desc">Музыка звучит благодаря тебе</span>
             <span class="support-banner__button">Поддержать <span aria-hidden="true">↗</span></span>
@@ -206,7 +214,7 @@
             <div class="club-invite-orbit" aria-hidden="true">✦</div>
             <span class="club-kicker">РАСТИМ КОМЬЮНИТИ</span>
             <h2>Позови своих людей</h2>
-            <p>Друг откроет EvuMusic по твоей ссылке — ты получишь <b>+100 XP</b>, а он начнёт с бонусом <b>+25 XP</b>. Награда начисляется один раз за нового участника.</p>
+            <p>Друг откроет Evu по твоей ссылке — ты получишь <b>+100 XP</b>, а он начнёт с бонусом <b>+25 XP</b>. Награда начисляется один раз за нового участника.</p>
             <div class="club-ref-link"><span id="clubInviteLink">Ссылка появится после загрузки</span><button id="clubCopyInvite" type="button" aria-label="Скопировать ссылку">Копировать</button></div>
             <button class="club-share-btn" id="clubShareInvite" type="button">Пригласить друга <span>↗</span></button>
             <p class="club-inline-status" id="clubInviteStatus" aria-live="polite">Приглашения засчитываются после первого входа друга в приложение.</p>
@@ -301,6 +309,125 @@
         <p class="search-empty" id="plViewEmpty" hidden>В плейлисте пока пусто</p>
       </section>
 
+      <!-- EVU TAP: локальная игра tap-to-earn -->
+      <section class="page" id="page-tap">
+        <div class="evu-page-head"><div><span class="evu-kicker">EVU ARCADE · TAP TO EARN</span><h1 class="page-title">Evu Tap</h1><p class="section-sub">Кликай, копи монеты и прокачивай свою экономику.</p></div><span class="evu-head-mark">🪙</span></div>
+        <div class="evu-tap-dashboard">
+          <div class="evu-tap-balance"><span>ТВОЙ БАЛАНС</span><strong id="tapCoins">0</strong><small>EVU COINS</small></div>
+          <div class="evu-tap-stats"><div><span>За клик</span><b id="tapPowerLabel">+1</b></div><div><span>Энергия</span><b id="tapEnergyLabel">500 / 500</b></div><div><span>Доход в сек.</span><b id="tapPassiveLabel">0</b></div></div>
+          <div class="evu-energy-track"><span id="tapEnergyBar"></span></div>
+        </div>
+        <div class="evu-tap-stage">
+          <div class="evu-tap-orbit evu-orbit-one"></div><div class="evu-tap-orbit evu-orbit-two"></div>
+          <button class="evu-coin-button" id="tapCoinButton" type="button" aria-label="Нажми, чтобы заработать монеты"><span class="evu-coin-glow"></span><span class="evu-coin-inner"><b>🐹</b><small>EVU TAP</small></span></button>
+          <div class="evu-tap-hint" id="tapHint">Нажимай на монету — энергия восстановится со временем</div>
+          <button class="evu-daily-reward" id="tapDailyReward" type="button">🎁 Забрать ежедневный бонус <b>+100</b></button>
+        </div>
+        <div class="evu-section-title"><div><span class="evu-kicker">ПРОКАЧКА</span><h2>Улучшения</h2></div><span class="evu-muted" id="tapLevelLabel">Уровень 1</span></div>
+        <div class="evu-upgrades">
+          <article class="evu-upgrade-card"><span class="evu-upgrade-icon">👆</span><div><b>Сильный клик</b><small>Больше монет за каждое нажатие</small><strong id="tapPowerCost">Цена: 50</strong></div><button id="tapPowerUpgrade" type="button">Улучшить</button></article>
+          <article class="evu-upgrade-card"><span class="evu-upgrade-icon">🤖</span><div><b>Авто-майнер</b><small>Приносит монеты каждую секунду</small><strong id="tapAutoCost">Цена: 150</strong></div><button id="tapAutoUpgrade" type="button">Улучшить</button></article>
+          <article class="evu-upgrade-card"><span class="evu-upgrade-icon">🔋</span><div><b>Больше энергии</b><small>Увеличивает максимальный запас</small><strong id="tapEnergyCost">Цена: 250</strong></div><button id="tapEnergyUpgrade" type="button">Улучшить</button></article>
+        </div>
+        <p class="evu-local-note">Прогресс Evu Tap сохраняется на этом устройстве в браузере. Это игровая валюта без денежной стоимости и вывода средств.</p>
+      </section>
+
+      <!-- EVU GAMES -->
+      <section class="page" id="page-games">
+        <div class="evu-page-head"><div><span class="evu-kicker">EVU ARCADE</span><h1 class="page-title">Игровая комната</h1><p class="section-sub">Небольшие игры, чтобы переключиться.</p></div><span class="evu-head-mark">🎮</span></div>
+        <div class="evu-game-tabs"><button class="evu-game-tab active" data-game-tab="memory">🧩 Память</button><button class="evu-game-tab" data-game-tab="reaction">⚡ Реакция</button><button class="evu-game-tab" data-game-tab="rps">✊ Камень</button></div>
+        <div class="evu-game-panel active" id="game-memory">
+          <div class="evu-game-intro"><div><b>Найди все пары</b><p>Открывай карточки и запоминай расположение символов.</p></div><span class="evu-game-score" id="memoryMoves">0 ходов</span></div>
+          <div class="evu-memory-grid" id="memoryGrid"></div>
+          <div class="evu-game-actions"><span id="memoryStatus">Найди 8 пар, чтобы победить.</span><button class="evu-small-btn" id="memoryRestart">Новая игра</button></div>
+        </div>
+        <div class="evu-game-panel" id="game-reaction" hidden>
+          <div class="evu-game-intro"><div><b>Проверь реакцию</b><p>Нажми старт и жди зелёный сигнал. Не торопись.</p></div><span class="evu-game-score" id="reactionBest">Рекорд: —</span></div>
+          <button class="evu-reaction-pad" id="reactionPad" data-state="idle" type="button"><strong id="reactionLabel">Нажми «Старт»</strong><small id="reactionSubLabel">Поймай момент</small></button>
+          <button class="btn-primary evu-wide-btn" id="reactionStart">Начать испытание</button>
+        </div>
+        <div class="evu-game-panel" id="game-rps" hidden>
+          <div class="evu-game-intro"><div><b>Камень · ножницы · бумага</b><p>Сыграй короткий раунд против Evu.</p></div><span class="evu-game-score" id="rpsScore">0 : 0</span></div>
+          <div class="evu-rps-result" id="rpsResult">Выбирай свой ход</div>
+          <div class="evu-rps-choices"><button data-rps="rock">✊<small>Камень</small></button><button data-rps="scissors">✌️<small>Ножницы</small></button><button data-rps="paper">✋<small>Бумага</small></button></div>
+          <button class="evu-small-btn" id="rpsReset">Сбросить счёт</button>
+        </div>
+      </section>
+
+      <!-- EVU HEALTH -->
+      <section class="page" id="page-health">
+        <div class="evu-page-head"><div><span class="evu-kicker">WELLBEING · ЛИЧНЫЙ ДНЕВНИК</span><h1 class="page-title">Самочувствие</h1><p class="section-sub">Мягкий трекер воды, сна и активности.</p></div><span class="evu-head-mark">💚</span></div>
+        <div class="evu-health-date" id="healthTodayLabel">Сегодня</div>
+        <div class="evu-health-grid">
+          <article class="evu-health-card evu-water-card"><div class="evu-health-card-head"><span>💧 Вода</span><b id="healthWaterLabel">0 / 8 стаканов</b></div><div class="evu-water-glasses" id="healthWaterGlasses"></div><div class="evu-health-progress"><span id="healthWaterProgress"></span></div><small>Ориентир можно менять под себя.</small></article>
+          <article class="evu-health-card"><div class="evu-health-card-head"><span>🌙 Сон</span><b>Часы</b></div><div class="evu-health-input-row"><input id="healthSleep" type="number" min="0" max="24" step="0.5" placeholder="8"><span>ч</span></div><small>Запиши, сколько спал.</small></article>
+          <article class="evu-health-card"><div class="evu-health-card-head"><span>👟 Шаги</span><b>За день</b></div><div class="evu-health-input-row"><input id="healthSteps" type="number" min="0" max="100000" step="100" placeholder="5000"><span>шагов</span></div><small>Введи данные с телефона или часов.</small></article>
+          <article class="evu-health-card"><div class="evu-health-card-head"><span>🏃 Активность</span><b>Минуты</b></div><div class="evu-health-input-row"><input id="healthActivity" type="number" min="0" max="1440" step="5" placeholder="30"><span>мин</span></div><small>Прогулки, тренировки и движение.</small></article>
+        </div>
+        <div class="evu-health-card evu-mood-card"><div class="evu-health-card-head"><span>✨ Как ты сегодня?</span><b id="healthMoodText">Отметь состояние</b></div><div class="evu-mood-picks" id="healthMoodPicks"><button data-mood-score="1">😵</button><button data-mood-score="2">😕</button><button data-mood-score="3">😐</button><button data-mood-score="4">🙂</button><button data-mood-score="5">😄</button></div></div>
+        <div class="evu-section-title"><div><span class="evu-kicker">ПОСЛЕДНИЕ 7 ДНЕЙ</span><h2>Твоя активность</h2></div></div>
+        <div class="evu-health-card"><div class="evu-week-chart" id="healthWeekChart"></div><div class="evu-week-legend"><span>Среднее за день</span><b id="healthWeekSummary">Пока нет записей</b></div></div>
+        <div class="evu-local-note">Данные сохраняются только в локальном хранилище этого браузера. Это дневник самонаблюдения, не медицинский прибор и не замена консультации врача.</div>
+      </section>
+
+      <!-- EVU HABITS -->
+      <section class="page" id="page-habits">
+        <div class="evu-page-head"><div><span class="evu-kicker">SMALL STEPS · BIG CHANGE</span><h1 class="page-title">Трекер привычек</h1><p class="section-sub">Собирай серию маленьких побед каждый день.</p></div><span class="evu-head-mark">✅</span></div>
+        <div class="evu-habit-summary"><div><span>Выполнено сегодня</span><strong id="habitDoneCount">0 / 0</strong></div><div class="evu-habit-summary-ring" id="habitProgressRing"><b id="habitProgressPercent">0%</b></div></div>
+        <form class="evu-habit-add" id="habitAddForm"><input id="habitNameInput" maxlength="48" required placeholder="Например, читать 15 минут"><select id="habitEmojiInput" aria-label="Иконка привычки"><option>🌱</option><option>📚</option><option>💧</option><option>🏃</option><option>🧘</option><option>💻</option><option>🎨</option><option>😴</option><option>🎸</option></select><button type="submit">Добавить</button></form>
+        <div class="evu-habit-list" id="habitList"></div>
+        <div class="evu-local-note">Привычки и отметки остаются на этом устройстве. Удаление привычки также удалит её историю.</div>
+      </section>
+
+      <!-- EVU QUIZ -->
+      <section class="page" id="page-quiz">
+        <div class="evu-page-head"><div><span class="evu-kicker">KNOWLEDGE ARENA</span><h1 class="page-title">Викторины</h1><p class="section-sub">Проверь себя в разных темах и уровнях.</p></div><span class="evu-head-mark">🧠</span></div>
+        <div class="evu-quiz-config" id="quizConfig"><label>Категория<select id="quizCategory"><option value="">Любая тема</option><option value="12">Музыка</option><option value="17">Наука и природа</option><option value="18">Компьютеры</option><option value="21">Спорт</option><option value="22">География</option><option value="23">История</option><option value="27">Животные</option><option value="9">Общие знания</option></select></label><label>Сложность<select id="quizDifficulty"><option value="">Любая</option><option value="easy">Лёгкая</option><option value="medium">Средняя</option><option value="hard">Сложная</option></select></label><button class="btn-primary" id="quizStart">Начать викторину · 10 вопросов</button><p class="evu-quiz-credit">Вопросы предоставляет Open Trivia DB (CC BY-SA 4.0).</p></div>
+        <div class="evu-quiz-stage" id="quizStage" hidden><div class="evu-quiz-top"><span id="quizProgressText">Вопрос 1 / 10</span><b id="quizScoreText">0 баллов</b></div><div class="evu-quiz-progress"><span id="quizProgressBar"></span></div><div class="evu-quiz-question" id="quizQuestion"></div><div class="evu-quiz-answers" id="quizAnswers"></div><div class="evu-quiz-feedback" id="quizFeedback" aria-live="polite"></div><button class="btn-primary" id="quizNext" hidden>Следующий вопрос</button></div>
+        <div class="evu-quiz-result" id="quizResult" hidden><div class="evu-result-icon">🏆</div><span class="evu-kicker">РАУНД ЗАВЕРШЁН</span><h2 id="quizResultTitle">Отлично!</h2><strong id="quizFinalScore">0 / 10</strong><p id="quizResultDesc"></p><button class="btn-primary" id="quizAgain">Сыграть ещё раз</button></div>
+      </section>
+
+      <!-- EVU MEMES -->
+      <section class="page" id="page-memes">
+        <div class="evu-page-head"><div><span class="evu-kicker">INTERNET CULTURE</span><h1 class="page-title">Мемная лента</h1><p class="section-sub">Свежие мемы из открытых сообществ.</p></div><span class="evu-head-mark">😂</span></div>
+        <div class="evu-meme-toolbar"><label>Подборка<select id="memeCategory"><option value="memes">Мемы</option><option value="wholesomememes">Добрые</option><option value="ProgrammerHumor">Программистские</option><option value="MinecraftMemes">Minecraft</option><option value="dankmemes">Dank memes</option></select></label><button class="btn-primary" id="memeRefresh">Обновить ленту ↻</button></div>
+        <div class="evu-meme-grid" id="memeGrid"><div class="evu-feature-placeholder">Нажми «Обновить ленту», чтобы загрузить мемы.</div></div>
+        <p class="evu-quiz-credit">Публикации принадлежат их авторам и открываются в исходном посте. Контент фильтруется по отметкам NSFW и spoiler.</p>
+      </section>
+
+      <!-- EVU AI -->
+      <section class="page" id="page-ai">
+        <div class="evu-page-head"><div><span class="evu-kicker">YOUR CREATIVE CO-PILOT</span><h1 class="page-title">Evu AI</h1><p class="section-sub">Помощник для идей, текста, обучения и планирования.</p></div><span class="evu-head-mark">✨</span></div>
+        <div class="evu-ai-status"><span class="evu-ai-pulse"></span><div><b>AI Horde · открытые модели</b><small id="aiStatusText">Анонимный режим активен · без твоего API-ключа</small></div><button id="aiClearChat" type="button">Очистить</button></div>
+        <div class="evu-ai-prompts" id="aiPrompts"><button data-ai-prompt="Составь мне продуктивный план на сегодня из 5 реалистичных шагов.">📅 План на день</button><button data-ai-prompt="Объясни сложную тему простыми словами и приведи пример.">🎓 Объясни тему</button><button data-ai-prompt="Придумай 10 необычных идей для моего проекта Evu.">💡 Идеи для проекта</button><button data-ai-prompt="Помоги написать красивый и короткий текст для поста.">✍️ Напиши текст</button></div>
+        <div class="evu-ai-chat" id="aiChat" aria-live="polite"><div class="evu-ai-welcome"><span>✦</span><b>Привет! Я Evu AI</b><p>Могу помочь придумать идею, разобраться с кодом, составить план или просто поболтать. Что сделаем?</p></div></div>
+        <form class="evu-ai-compose" id="aiForm"><textarea id="aiInput" maxlength="1500" rows="2" placeholder="Напиши, что у тебя на уме…" required></textarea><button type="submit" id="aiSend">➤</button></form>
+        <p class="evu-ai-privacy">Работает через публичный анонимный доступ AI Horde. Запросы обрабатываются сторонними добровольными GPU-узлами. Не отправляй пароли, платёжные данные и личную медицинскую информацию. Бесплатная очередь может быть медленной или временно недоступной.</p>
+      </section>
+
+      <!-- EVU PLANNER: tasks, notes and pomodoro, local only -->
+      <section class="page" id="page-planner">
+        <div class="evu-page-head"><div><span class="evu-kicker">YOUR DAY · YOUR PACE</span><h1 class="page-title">Планер</h1><p class="section-sub">Задачи, быстрые заметки и режим концентрации.</p></div><span class="evu-head-mark">📅</span></div>
+        <div class="evu-planner-grid">
+          <section class="evu-planner-card evu-tasks-card">
+            <div class="evu-planner-card-head"><div><span class="evu-kicker">MY DAY</span><h2>Задачи</h2></div><span id="plannerTaskCount">0 задач</span></div>
+            <form class="evu-task-add" id="plannerTaskForm"><input id="plannerTaskInput" maxlength="100" required placeholder="Что нужно сделать?"><button type="submit" aria-label="Добавить задачу">＋</button></form>
+            <div class="evu-task-list" id="plannerTaskList"><p class="evu-feature-placeholder">Добавь первую задачу — и поехали.</p></div>
+            <button class="evu-clear-done" id="plannerClearDone" type="button">Удалить выполненные</button>
+          </section>
+          <section class="evu-planner-card evu-focus-card">
+            <div class="evu-planner-card-head"><div><span class="evu-kicker">POMODORO</span><h2>Фокус-сессия</h2></div><span>🍅</span></div>
+            <div class="evu-focus-modes"><button class="is-active" data-focus-mode="focus" type="button">Фокус · 25 мин</button><button data-focus-mode="break" type="button">Перерыв · 5 мин</button></div>
+            <div class="evu-focus-clock" id="focusClock">25:00</div>
+            <div class="evu-focus-track"><span id="focusProgress"></span></div>
+            <div class="evu-focus-controls"><button id="focusStart" type="button">Начать</button><button id="focusReset" type="button">Сбросить</button></div>
+            <p class="evu-focus-sessions">Завершено фокус-сессий: <b id="focusSessions">0</b></p>
+          </section>
+        </div>
+        <section class="evu-planner-card evu-notes-card"><div class="evu-planner-card-head"><div><span class="evu-kicker">QUICK NOTES</span><h2>Заметки</h2></div><span id="plannerNotesStatus">Сохранено локально</span></div><textarea id="plannerNotes" maxlength="12000" rows="8" placeholder="Идеи, ссылки, мысли — всё важное в одном месте..."></textarea></section>
+        <p class="evu-local-note">Планер и заметки сохраняются только в этом браузере. Они не отправляются на сервер.</p>
+      </section>
+
       <!-- НАСТРОЙКИ -->
       <section class="page" id="page-settings">
         <h1 class="page-title">Настройки</h1>
@@ -347,13 +474,13 @@
               <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </button>
-          <a class="settings-item" href="https://www.donationalerts.com/r/evumusic" target="_blank" rel="noopener noreferrer" aria-label="Поддержать EvuMusic на DonationAlerts">
+          <a class="settings-item" href="https://www.donationalerts.com/r/evumusic" target="_blank" rel="noopener noreferrer" aria-label="Поддержать Evu на DonationAlerts">
             <span class="settings-item__icon">
               <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.7-7.5-10A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.5 3c0 5.3-7.5 10-7.5 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             </span>
             <span class="settings-item__body">
               <span class="settings-item__title">Помочь проекту</span>
-              <span class="settings-item__desc">Поддержать EvuMusic</span>
+              <span class="settings-item__desc">Поддержать Evu</span>
             </span>
             <span class="settings-item__chevron">
               <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -524,5 +651,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="features.js"></script>
 </body>
 </html>
