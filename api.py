@@ -159,6 +159,13 @@ async def lifespan(app: FastAPI):
             CREATE INDEX IF NOT EXISTS idx_community_profiles_xp ON community_profiles(xp DESC);
             CREATE INDEX IF NOT EXISTS idx_community_referrals_referrer ON community_referrals(referrer_user_id);
             CREATE INDEX IF NOT EXISTS idx_community_xp_log_user ON community_xp_log(user_id, created_at DESC);
+
+            CREATE TABLE IF NOT EXISTS evu_ai_usage (
+              id BIGSERIAL PRIMARY KEY,
+              user_id BIGINT NOT NULL,
+              created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+            );
+            CREATE INDEX IF NOT EXISTS idx_evu_ai_usage_user_time ON evu_ai_usage(user_id, created_at DESC);
         """)
     
     _http = httpx.AsyncClient(
@@ -173,7 +180,7 @@ async def lifespan(app: FastAPI):
         if _http: await _http.aclose()
         if pool: await pool.close()
 
-app = FastAPI(title="EvuMusic API", lifespan=lifespan)
+app = FastAPI(title="Evu API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
     expose_headers=["Content-Length", "Content-Range", "Accept-Ranges", "Content-Type"],
@@ -653,7 +660,7 @@ async def send_audio_task(user_id: int, track: TrackData):
         audio_bytes, mime, ext = await _download_candidate_audio(candidate)
         tg_url = f'https://api.telegram.org/bot{BOT_TOKEN}/sendAudio'
         caption = f'🎵 {track.title} — {track.artist}\n\n🤖 Скачано через: @EvuMusicBot'
-        safe_title = re.sub(r'[\\/:*?"<>|]+', '_', norm(track.title))[:100] or 'EvuMusic'
+        safe_title = re.sub(r'[\\/:*?"<>|]+', '_', norm(track.title))[:100] or 'Evu'
         safe_artist = norm(track.artist)[:64]
         async with httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=15.0)) as client:
             response = await client.post(
@@ -1775,6 +1782,218 @@ async def get_track_cover(title: str = Query(...), artist: str = Query("")):
                 if cover_url: return {"cover": cover_url}
     except Exception: pass
     return {"cover": ""}
+
+# ==========================================
+# EVU AI + MEMES: внешние источники без пользовательских API-ключей
+# ==========================================
+AI_HORDE_BASE = "https://oai.aihorde.net/v1"
+AI_HORDE_ANONYMOUS_KEY = "0000000000"  # официальный общий анонимный ключ AI Horde, не чужой секрет
+AI_HORDE_CLIENT = "Evu:1.0.0:public-mini-app"
+_AI_MODELS_CACHE = {"at": 0.0, "items": []}
+_MEME_CACHE = {}
+_MEME_SUBREDDITS = {"memes", "wholesomememes", "ProgrammerHumor", "MinecraftMemes", "dankmemes"}
+_MEME_IMAGE_HOSTS = {"i.redd.it", "preview.redd.it", "external-preview.redd.it", "i.imgur.com", "imgur.com"}
+
+
+class EvuAIMessage(BaseModel):
+    role: str
+    content: str
+
+
+class EvuAIRequest(BaseModel):
+    messages: list[EvuAIMessage]
+
+
+async def _ai_horde_models():
+    global _AI_MODELS_CACHE
+    if _AI_MODELS_CACHE["items"] and time.time() - _AI_MODELS_CACHE["at"] < 180:
+        return _AI_MODELS_CACHE["items"]
+    try:
+        response = await get_http().get(
+            f"{AI_HORDE_BASE}/models",
+            timeout=httpx.Timeout(12.0, connect=5.0),
+        )
+        response.raise_for_status()
+        payload = response.json()
+        models = payload.get("data", []) if isinstance(payload, dict) else []
+        usable = []
+        for model in models:
+            if not isinstance(model, dict) or not model.get("id"):
+                continue
+            architecture = model.get("architecture") or {}
+            if "text" not in str(architecture.get("modality", "text->text")):
+                continue
+            horde = model.get("x_horde") or {}
+            workers = int(horde.get("workers", 0) or 0)
+            queued = float(horde.get("queued", 0) or 0)
+            provider_limits = model.get("top_provider") or {}
+            max_completion_tokens = int(provider_limits.get("max_completion_tokens", 320) or 320)
+            if max_completion_tokens < 64:
+                continue
+            usable.append({
+                "id": model["id"],
+                "workers": workers,
+                "queued": queued,
+                "max_tokens": max(64, min(450, max_completion_tokens)),
+            })
+        usable.sort(key=lambda item: (item["workers"] <= 0, item["queued"] / max(1, item["workers"]), item["id"]))
+        if usable:
+            _AI_MODELS_CACHE = {"at": time.time(), "items": usable}
+        return usable
+    except Exception as error:
+        print("[EVU AI] model discovery failed:", error)
+        return _AI_MODELS_CACHE["items"]
+
+
+@app.get("/api/ai/status")
+async def evu_ai_status(user_id: int = Depends(get_user_id)):
+    models = await _ai_horde_models()
+    available = [item for item in models if item["workers"] > 0]
+    return {
+        "provider": "AI Horde",
+        "anonymous": True,
+        "available": bool(available),
+        "workers": sum(item["workers"] for item in available),
+        "queue": sum(item["queued"] for item in available),
+        "model": available[0]["id"] if available else (models[0]["id"] if models else None),
+        "daily_limit": 12,
+    }
+
+
+@app.post("/api/ai/chat")
+async def evu_ai_chat(data: EvuAIRequest, user_id: int = Depends(get_user_id)):
+    messages = data.messages or []
+    if not messages or len(messages) > 12:
+        raise HTTPException(status_code=400, detail="Передай от 1 до 12 сообщений")
+    safe_messages = []
+    for item in messages:
+        role = (item.role or "").strip().lower()
+        content = (item.content or "").strip()
+        if role not in {"user", "assistant"} or not content or len(content) > 1500:
+            raise HTTPException(status_code=400, detail="Некорректное сообщение")
+        safe_messages.append({"role": role, "content": content})
+    if safe_messages[-1]["role"] != "user":
+        raise HTTPException(status_code=400, detail="Последнее сообщение должно быть от пользователя")
+
+    models = await _ai_horde_models()
+    available = [item for item in models if item["workers"] > 0]
+    if not available:
+        raise HTTPException(status_code=503, detail="Сейчас нет свободных ИИ-воркеров. Попробуй ещё раз чуть позже.")
+    selected_model = available[0]
+    model = selected_model["id"]
+    # Keep the first item a user message: some providers reject a history beginning with assistant.
+    while safe_messages and safe_messages[0]["role"] == "assistant":
+        safe_messages.pop(0)
+    if not safe_messages:
+        raise HTTPException(status_code=400, detail="Добавь сообщение пользователя")
+
+    # Reserve a daily request only after a live model is found; concurrent requests are serialized per user.
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("SELECT pg_advisory_xact_lock($1::bigint)", int(user_id))
+            await conn.execute("DELETE FROM evu_ai_usage WHERE created_at < now() - interval '2 days'")
+            used = await conn.fetchval(
+                "SELECT count(*) FROM evu_ai_usage WHERE user_id=$1 AND created_at > now() - interval '24 hours'",
+                user_id,
+            )
+            if int(used or 0) >= 12:
+                raise HTTPException(status_code=429, detail="Лимит бесплатного ИИ: 12 запросов за 24 часа. Попробуй позже.")
+            await conn.execute("INSERT INTO evu_ai_usage (user_id) VALUES ($1)", user_id)
+
+    system_prompt = (
+        "Ты Evu AI — дружелюбный русскоязычный помощник внутри приложения Evu. "
+        "Отвечай по делу, понятно и структурированно. Помогай с идеями, программированием, "
+        "обучением, музыкой, играми и планированием. Не выдумывай факты; если не уверен — скажи. "
+        "Не называй себя врачом и не ставь диагнозы. Не проси пароли, токены или платёжные данные. "
+        "Пиши на языке пользователя, по умолчанию на русском."
+    )
+    request_messages = [{"role": "system", "content": system_prompt}] + safe_messages
+    try:
+        response = await get_http().post(
+            f"{AI_HORDE_BASE}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {AI_HORDE_ANONYMOUS_KEY}",
+                "Content-Type": "application/json",
+                "Client-Agent": AI_HORDE_CLIENT,
+            },
+            json={
+                "model": model,
+                "messages": request_messages,
+                "max_tokens": selected_model.get("max_tokens", 320),
+                "temperature": 0.7,
+            },
+            timeout=httpx.Timeout(110.0, connect=8.0),
+        )
+        if response.status_code == 429:
+            raise HTTPException(status_code=503, detail="Анонимная очередь ИИ перегружена. Подожди немного и повтори.")
+        if response.status_code in (401, 402):
+            raise HTTPException(status_code=503, detail="Публичный доступ ИИ временно ограничен провайдером.")
+        response.raise_for_status()
+        payload = response.json()
+        reply = (((payload.get("choices") or [{}])[0]).get("message") or {}).get("content")
+        if not isinstance(reply, str) or not reply.strip():
+            raise HTTPException(status_code=503, detail="Модель не вернула ответ. Попробуй ещё раз.")
+        return {"reply": reply.strip(), "provider": "AI Horde", "model": model, "anonymous": True}
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        raise HTTPException(status_code=504, detail="ИИ слишком долго ждёт свободный компьютер. Попробуй ещё раз.")
+    except Exception as error:
+        print("[EVU AI] completion failed:", error)
+        raise HTTPException(status_code=502, detail="Не удалось связаться с открытой моделью. Попробуй позже.")
+
+
+@app.get("/api/memes")
+async def evu_memes(category: str = Query("memes"), user_id: int = Depends(get_user_id)):
+    category = category if category in _MEME_SUBREDDITS else "memes"
+    cached = _MEME_CACHE.get(category)
+    if cached and time.time() - cached[0] < 90:
+        return {"memes": cached[1], "cached": True, "source": "Meme API / Reddit"}
+    try:
+        response = await get_http().get(
+            f"https://meme-api.com/gimme/{category}/15",
+            headers={"Accept": "application/json"},
+            timeout=httpx.Timeout(18.0, connect=6.0),
+        )
+        response.raise_for_status()
+        payload = response.json()
+        entries = payload.get("memes", []) if isinstance(payload, dict) and isinstance(payload.get("memes"), list) else ([payload] if isinstance(payload, dict) else [])
+        safe = []
+        seen = set()
+        for item in entries:
+            if not isinstance(item, dict) or item.get("nsfw") or item.get("spoiler"):
+                continue
+            url = str(item.get("url") or "")
+            post_link = str(item.get("postLink") or "")
+            try:
+                parsed = urlparse(url)
+                post_parsed = urlparse(post_link)
+            except Exception:
+                continue
+            if parsed.scheme != "https" or parsed.hostname not in _MEME_IMAGE_HOSTS:
+                continue
+            if post_parsed.scheme != "https" or post_parsed.hostname not in {"reddit.com", "www.reddit.com", "redd.it"}:
+                continue
+            if url in seen:
+                continue
+            seen.add(url)
+            safe.append({
+                "url": url,
+                "postLink": post_link,
+                "title": str(item.get("title") or "Мем")[:220],
+                "subreddit": str(item.get("subreddit") or category)[:60],
+                "ups": max(0, int(item.get("ups") or 0)),
+            })
+            if len(safe) >= 12:
+                break
+        _MEME_CACHE[category] = (time.time(), safe)
+        return {"memes": safe, "cached": False, "source": "Meme API / Reddit"}
+    except Exception as error:
+        print("[EVU MEMES] fetch failed:", error)
+        if cached:
+            return {"memes": cached[1], "cached": True, "source": "Meme API / Reddit"}
+        raise HTTPException(status_code=502, detail="Мемная лента временно недоступна")
+
 
 @app.api_route("/api/stream/{token}", methods=["GET", "HEAD", "OPTIONS"])
 async def stream(token: str, request: Request):
